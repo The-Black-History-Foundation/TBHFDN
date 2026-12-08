@@ -5,7 +5,9 @@ import { generateOrganizationSchema, generateNonprofitSchema } from './structure
 import Script from 'next/script';
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  // Site UI is light-only; declaring dark support makes mobile browsers paint native
+  // form controls with dark backgrounds while our text colors stay dark.
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
