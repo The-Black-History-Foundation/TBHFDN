@@ -8,6 +8,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 @tailwind base;
@@ -202,6 +203,57 @@ html {
   a:hover {
     color: var(--primary-dark);
   }
+
+  /*
+   * Readable form controls in OS/browser dark mode: force light native styling and
+   * explicit colors so typed text, placeholders, carets, and autofill stay visible.
+   * Tailwind utility classes on specific fields (e.g. newsletter on dark hero) still win.
+   */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(
+      [type="submit"]
+    ):not([type="button"]):not([type="image"]):not([type="reset"]),
+  textarea,
+  select {
+    color-scheme: light;
+    background-color: var(--neutral-white);
+    color: var(--text-primary);
+    caret-color: var(--text-primary);
+    border-color: #d1d5db; /* gray-300 — visible in forced-colors / high contrast */
+  }
+
+  input[type="file"] {
+    color-scheme: light;
+    background-color: var(--neutral-white);
+    color: var(--text-primary);
+  }
+
+  select option,
+  select optgroup {
+    background-color: var(--neutral-white);
+    color: var(--text-primary);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-light);
+    opacity: 1;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--neutral-white) inset !important;
+    box-shadow: 0 0 0 1000px var(--neutral-white) inset !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    caret-color: var(--text-primary);
+    transition: background-color 9999s ease-out 0s;
+  }
 }
 
 @layer components {
@@ -237,6 +289,10 @@ html {
   
   .input {
     @apply w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent;
+    color-scheme: light;
+    background-color: var(--neutral-white);
+    color: var(--text-primary);
+    caret-color: var(--text-primary);
   }
 }
 
