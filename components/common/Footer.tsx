@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { getWikiUrl } from "@/lib/wiki";
 import { NCS_VEHICLE_DONATION_URL } from "@/lib/vehicle-donation";
+import { isDonateClickTarget, trackDonateClick } from "@/lib/google-analytics";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -36,6 +37,12 @@ const Footer = () => {
     ],
   };
 
+  const onDonateLinkClick = (path: string) => {
+    if (isDonateClickTarget(path)) {
+      trackDonateClick(path);
+    }
+  };
+
   return (
     <footer className="bg-[var(--accent-black)] text-white pt-16 pb-8">
       <div className="container mx-auto px-4">
@@ -57,7 +64,11 @@ const Footer = () => {
               culture, and heritage.
             </p>
             <motion.div whileHover={{ y: -3 }} className="inline-block">
-              <Link href="/donate" className="btn btn-secondary">
+              <Link
+                href="/donate"
+                className="btn btn-secondary"
+                onClick={() => onDonateLinkClick("/donate")}
+              >
                 Donate Now
               </Link>
             </motion.div>
@@ -98,6 +109,7 @@ const Footer = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-helvetica text-gray-300 hover:text-white transition-colors"
+                        onClick={() => onDonateLinkClick(link.path)}
                       >
                         {link.name}
                       </a>
@@ -105,6 +117,7 @@ const Footer = () => {
                       <Link
                         href={link.path}
                         className="font-helvetica text-gray-300 hover:text-white transition-colors"
+                        onClick={() => onDonateLinkClick(link.path)}
                       >
                         {link.name}
                       </Link>

@@ -1,4 +1,7 @@
+"use client";
+
 import { NCS_VEHICLE_DONATION_URL } from "@/lib/vehicle-donation";
+import { trackDonateClick } from "@/lib/google-analytics";
 
 const DonateVehicleSection = () => {
   return (
@@ -23,6 +26,7 @@ const DonateVehicleSection = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center bg-[var(--primary)] text-white px-6 py-3 rounded-md hover:bg-[var(--primary-dark)] transition-colors font-helvetica font-medium"
+            onClick={() => trackDonateClick(NCS_VEHICLE_DONATION_URL)}
           >
             Donate a vehicle
           </a>

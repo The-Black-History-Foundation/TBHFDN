@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import { trackGtagEvent } from "@/lib/google-analytics";
 
 const NewsletterSection = () => {
   const [ref, inView] = useInView({
@@ -36,6 +37,7 @@ const NewsletterSection = () => {
         return;
       }
 
+      trackGtagEvent("newsletter_signup");
       if (data.alreadySubscribed) {
         setSubscribed(true);
       } else {
@@ -52,6 +54,7 @@ const NewsletterSection = () => {
 
   return (
     <section
+      id="newsletter"
       ref={ref}
       className="py-16 bg-[var(--primary)] text-white relative overflow-hidden"
     >

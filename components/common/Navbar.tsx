@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { getWikiUrl } from "@/lib/wiki";
+import { trackDonateClick } from "@/lib/google-analytics";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -131,6 +132,7 @@ const Navbar = () => {
                 ? "bg-[var(--primary)] text-white hover:bg-[var(--primary-dark)] hover:text-white"
                 : "bg-[var(--secondary)] text-[var(--text-primary)] hover:bg-[var(--secondary-dark)]"
             }`}
+            onClick={() => trackDonateClick("/donate")}
           >
             Donate
           </Link>
@@ -191,7 +193,10 @@ const Navbar = () => {
               <Link
                 href="/donate"
                 className="font-helvetica font-bold py-3 bg-[var(--primary)] text-white rounded-md text-center hover:bg-[var(--primary-dark)] transition-colors"
-                onClick={() => setIsOpen(false)}
+                onClick={() => {
+                  trackDonateClick("/donate");
+                  setIsOpen(false);
+                }}
               >
                 Donate
               </Link>
