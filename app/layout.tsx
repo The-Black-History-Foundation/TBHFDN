@@ -3,6 +3,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { generateOrganizationSchema, generateNonprofitSchema } from './structured-data';
 import Script from 'next/script';
+import GoogleTag from "@/components/analytics/GoogleTag";
 
 export const viewport: Viewport = {
   // Site UI is light-only; declaring dark support makes mobile browsers paint native
@@ -63,7 +64,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(generateNonprofitSchema()) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <GoogleTag />
+        {children}
+      </body>
       <Analytics />
     </html>
   );

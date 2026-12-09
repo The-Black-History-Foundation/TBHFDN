@@ -3,6 +3,7 @@
 import { ReactNode } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { isDonateClickTarget, trackDonateClick } from "@/lib/google-analytics";
 
 interface ButtonProps {
   href?: string;
@@ -65,6 +66,12 @@ const Button = ({
     </motion.span>
   );
 
+  const handleDonateAnalytics = (linkHref: string) => {
+    if (isDonateClickTarget(linkHref)) {
+      trackDonateClick(linkHref);
+    }
+  };
+
   // Return link or button
   if (href) {
     const isExternal = external || href.startsWith("http");
@@ -75,13 +82,24 @@ const Button = ({
           target="_blank"
           rel="noopener noreferrer"
           className={buttonClasses}
+          onClick={() => {
+            handleDonateAnalytics(href);
+            onClick?.();
+          }}
         >
           {buttonContent}
         </a>
       );
     }
     return (
-      <Link href={href} className={buttonClasses}>
+      <Link
+        href={href}
+        className={buttonClasses}
+        onClick={() => {
+          handleDonateAnalytics(href);
+          onClick?.();
+        }}
+      >
         {buttonContent}
       </Link>
     );
@@ -91,7 +109,9 @@ const Button = ({
     <button
       type={type}
       className={buttonClasses}
-      onClick={onClick}
+      onClick={() => {
+        onClick?.();
+      }}
       disabled={disabled}
     >
       {buttonContent}

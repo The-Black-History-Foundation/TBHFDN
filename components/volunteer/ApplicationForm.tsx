@@ -10,6 +10,7 @@ import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { DEFAULT_VOLUNTEER_POSITIONS } from "@/lib/volunteer-positions";
 import type { VolunteerPosition } from "@/lib/types/volunteer";
+import { trackGtagEvent } from "@/lib/google-analytics";
 import { useTurnstileSiteKey } from "@/hooks/useTurnstileSiteKey";
 
 const GENERIC_SUBMIT_ERROR =
@@ -193,6 +194,7 @@ const ApplicationForm = () => {
       }
 
       setSubmitted(true);
+      trackGtagEvent("volunteer_signup");
       setTurnstileToken(null);
       setTurnstileKey((k) => k + 1);
     } catch (err) {
