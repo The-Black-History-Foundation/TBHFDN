@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import DonationThankYouTracker from "@/components/donate/DonationThankYouTracker";
 
 export const metadata: Metadata = {
@@ -29,20 +28,20 @@ export default async function ThankYouPage({
     <>
       <DonationThankYouTracker source={source} />
       <div className="min-h-[min(100vh,720px)] bg-[var(--bg-primary)] flex flex-col items-center justify-center px-4 py-8 sm:py-12">
-        <div className="w-full max-w-md text-center">
-          <Link href="/" className="inline-block mb-6">
+        <div className="w-full max-w-md flex flex-col items-center text-center">
+          <a href="/" target="_top" rel="noopener noreferrer" className="mb-6">
             <Image
               src="/Logos/TBHF_Logo_Full Color.png"
               alt="The Black History Foundation"
               width={160}
               height={48}
-              className="h-12 w-auto mx-auto"
+              className="h-12 w-auto"
               priority
             />
-          </Link>
+          </a>
 
           <div
-            className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-5 bg-[var(--primary)]/10 text-[var(--primary)]"
+            className="flex shrink-0 items-center justify-center w-16 h-16 rounded-full mb-5 bg-[var(--primary)]/10 text-[var(--primary)]"
             aria-hidden
           >
             <svg
@@ -74,7 +73,7 @@ export default async function ThankYouPage({
             inbox shortly.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-sm">
             <a
               href="/"
               target="_top"
@@ -84,12 +83,12 @@ export default async function ThankYouPage({
               Return to our website
             </a>
             <a
-              href="/donate"
+              href="/volunteer"
               target="_top"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center border-2 border-[var(--primary)] text-[var(--primary)] font-helvetica font-bold py-3 px-6 rounded-md hover:bg-[var(--primary)] hover:text-white transition-colors"
             >
-              Learn more about giving
+              Volunteer with us
             </a>
           </div>
         </div>
