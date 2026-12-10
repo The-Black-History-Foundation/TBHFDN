@@ -11,7 +11,21 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizeCss: true,
-  }
+  },
+  async headers() {
+    return [
+      {
+        source: "/thank-you",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'self' https://www.zeffy.com https://zeffy.com https://*.zeffy.com",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
