@@ -147,6 +147,7 @@ Firestore rules block public `create` on `contactMessages` and `volunteerApplica
 | `ADMIN_EMAIL` | Yes (volunteer) | Comma-separated admin notification recipients |
 | `FIREBASE_CLIENT_EMAIL` | Yes (forms) | Firebase service account email for server-side Firestore writes |
 | `FIREBASE_PRIVATE_KEY` | Yes (forms) | Firebase service account private key |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical public site URL for SEO (sitemap, canonical/OG tags, JSON-LD). Defaults to `https://www.tbhfdn.org` if unset. Set this in Vercel production to `https://www.tbhfdn.org`. |
 | `NEXT_PUBLIC_WIKI_URL` | Optional | Override the public wiki URL (defaults to `https://wiki.tbhfdn.org` for Wiki nav links, footer, educational page, and `/wiki` redirect) |
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | Optional | Google Analytics 4 measurement ID (defaults to `G-RV1HV7XRNV`) |
 | `NEXT_PUBLIC_GOOGLE_ADS_ID` | Optional | Google Ads tag ID (defaults to `AW-17125030701`) |

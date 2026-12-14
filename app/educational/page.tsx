@@ -3,6 +3,7 @@ import EducationalHero from "@/components/educational/EducationalHero";
 import EducationalResources from "@/components/educational/EducationalResources";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import type { Metadata } from "next";
+import { absoluteSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Educational Resources | The Black History Foundation",
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     images: ["/Logos/TBHF_Logo_Full Color.png"],
   },
   alternates: {
-    canonical: "https://theblackhistoryfoundation.org/educational",
+    canonical: absoluteSiteUrl("/educational"),
   },
   authors: [{ name: "The Black History Foundation" }],
   category: "Education",

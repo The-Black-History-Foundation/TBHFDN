@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { absoluteSiteUrl } from "@/lib/site";
 import { verifyAdmin } from "@/lib/verifyAdmin";
 
 type GenerateJobDescriptionBody = {
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
       process.env.VOLUNTEER_FORM_URL ||
       (process.env.NEXT_PUBLIC_VERCEL_URL
         ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}/volunteer#apply`
-        : "https://theblackhistoryfoundation.org/volunteer#apply");
+        : `${absoluteSiteUrl("/volunteer")}#apply`);
 
     const anthropic = new Anthropic({ apiKey: apiKey.trim() });
     const categoryLabel =

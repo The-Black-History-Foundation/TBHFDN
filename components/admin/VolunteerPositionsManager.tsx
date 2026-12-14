@@ -17,12 +17,13 @@ import { useAdminAuth } from "@/context/AdminAuthContext";
 import { logAdminAction } from "@/lib/adminLog";
 import { DEFAULT_VOLUNTEER_POSITIONS } from "@/lib/volunteer-positions";
 import type { VolunteerPosition } from "@/lib/types/volunteer";
+import { DEFAULT_SITE_URL } from "@/lib/site";
 
 const CATEGORIES = ["research", "outreach", "education", "digital", "events", "tech"];
 
 const VOLUNTEER_FORM_BASE = typeof window !== "undefined"
   ? `${window.location.origin}/volunteer`
-  : "https://theblackhistoryfoundation.org/volunteer";
+  : `${DEFAULT_SITE_URL}/volunteer`;
 
 export default function VolunteerPositionsManager() {
   const { user } = useAdminAuth();

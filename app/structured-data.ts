@@ -1,10 +1,13 @@
+import { absoluteSiteUrl, getSiteUrl } from '@/lib/site';
+
 export function generateOrganizationSchema() {
+  const siteUrl = getSiteUrl();
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'The Black History Foundation',
-    url: 'https://theblackhistoryfoundation.org',
-    logo: 'https://theblackhistoryfoundation.org/Logos/TBHF_Logo_Full Color.png',
+    url: siteUrl,
+    logo: absoluteSiteUrl('/Logos/TBHF_Logo_Full Color.png'),
     description: 'The Black History Foundation is dedicated to empowering the African diaspora by preserving and promoting African history, culture, and heritage.',
     sameAs: [
       'https://x.com/theresavkennedy',
@@ -30,12 +33,13 @@ export function generateOrganizationSchema() {
 }
 
 export function generateNonprofitSchema() {
+  const siteUrl = getSiteUrl();
   return {
     '@context': 'https://schema.org',
     '@type': 'NonprofitOrganization',
     name: 'The Black History Foundation',
-    url: 'https://theblackhistoryfoundation.org',
-    logo: 'https://theblackhistoryfoundation.org/Logos/TBHF_Logo_Full Color.png',
+    url: siteUrl,
+    logo: absoluteSiteUrl('/Logos/TBHF_Logo_Full Color.png'),
     description: 'The Black History Foundation is dedicated to empowering the African diaspora by preserving and promoting African history, culture, and heritage.',
     nonprofitStatus: '501c3',
     taxID: '12-3456789',

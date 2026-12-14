@@ -163,7 +163,7 @@ export async function POST(request: Request) {
       const baseUrl =
         process.env.NEXT_PUBLIC_SITE_URL ||
         request.headers.get("origin") ||
-        "https://theblackhistoryfoundation.org";
+        "https://www.tbhfdn.org";
       const loginUrl = `${baseUrl}/admin`;
       const fromEmail =
         process.env.RESEND_FROM_EMAIL ||
@@ -231,7 +231,7 @@ export async function POST(request: Request) {
     const baseUrl =
       process.env.NEXT_PUBLIC_SITE_URL ||
       request.headers.get("origin") ||
-      "https://theblackhistoryfoundation.org";
+      "https://www.tbhfdn.org";
     const setPasswordUrl = `${baseUrl}/admin/set-password?token=${token}`;
     const fromEmail =
       process.env.RESEND_FROM_EMAIL ||
