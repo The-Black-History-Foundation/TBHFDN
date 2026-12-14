@@ -36,6 +36,14 @@ export const metadata: Metadata = {
       "Join our educational cruise experience celebrating Black history and culture with expert speakers, cultural activities, and meaningful connections.",
     images: ["/Logos/TBHF_Logo_Full Color.png"],
   },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
 };
 
 export default function CruisePage() {

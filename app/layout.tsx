@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { generateOrganizationSchema, generateNonprofitSchema } from './structured-data';
 import Script from 'next/script';
 import GoogleTag from "@/components/analytics/GoogleTag";
+import { getSiteUrl } from "@/lib/site";
 
 export const viewport: Viewport = {
   // Site UI is light-only; declaring dark support makes mobile browsers paint native
@@ -14,7 +15,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "The Black History Foundation",
   description: "Protect, Preserve, Empower - Safeguarding Black history for future generations",
-  metadataBase: new URL('https://theblackhistoryfoundation.org'),
+  metadataBase: new URL(getSiteUrl()),
   keywords: "Black history, cultural preservation, African heritage, education, history foundation",
   authors: [{ name: "The Black History Foundation" }],
   openGraph: {
