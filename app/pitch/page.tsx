@@ -1,8 +1,17 @@
 import PDFViewer from "@/components/PDFViewer";
+import type { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Pitch | The Black History Future",
   description: "View our pitch document",
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
 };
 
 export default function PitchPage() {
