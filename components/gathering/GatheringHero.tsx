@@ -2,7 +2,10 @@
 
 import { motion } from "framer-motion";
 import Button from "@/components/common/Button";
-import { GATHERING_EVENT } from "@/lib/the-gathering";
+import {
+  GATHERING_EVENT,
+  GATHERING_REGISTRATION_URL,
+} from "@/lib/the-gathering";
 
 const GatheringHero = () => {
   return (
@@ -52,9 +55,22 @@ const GatheringHero = () => {
               <span className="text-[var(--secondary)] font-bold">Venue: </span>
               {GATHERING_EVENT.venue}, {GATHERING_EVENT.city}
             </li>
+            <li>
+              <span className="text-[var(--secondary)] font-bold">RSVP: </span>
+              {GATHERING_EVENT.rsvpLabel}
+            </li>
+            <li>
+              <span className="text-[var(--secondary)] font-bold">Capacity: </span>
+              {GATHERING_EVENT.capacity} guests
+            </li>
           </ul>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button href="#registration" variant="secondary" size="lg">
+            <Button
+              href={GATHERING_REGISTRATION_URL}
+              variant="secondary"
+              size="lg"
+              external
+            >
               RSVP / Register
             </Button>
             <Button
