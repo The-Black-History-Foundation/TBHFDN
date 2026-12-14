@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import SectionHeading from "../common/SectionHeading";
@@ -17,7 +18,7 @@ const FaqsSection = () => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
-  const faqs = [
+  const faqs: { question: string; answer: ReactNode }[] = [
     {
       question: "What is the 'Save Black History' campaign?",
       answer: "The Save Black History Fundraising Campaign is a Call To Action to Preserve, Protect, and Promote African history and heritage. This campaign aims to raise $5M over the next two years to ensure that The Black History Foundation (TBHF) successfully implements its Roadmap to Direct Services for 2025 by securing the necessary financial resources to sustain and scale its programs."
@@ -35,8 +36,20 @@ const FaqsSection = () => {
       answer: "Yes, we accept various forms of payments, including credit cards, debit cards, PayPal, bank transfers, and other common payment methods. We additionally accept leading cryptocurrencies so we can show our transparency in use of donations."
     },
     {
-      question: "Do you accept cryptocurrency donations?",
-      answer: "Yes, we accept cryptocurrency donations, including USDT, Bitcoin (BTC), Ethereum (ETH), and other major cryptocurrencies. Visit our Donate page for details on how to make a crypto donation."
+      question: "Do you accept cryptocurrency or stock donations?",
+      answer: (
+        <>
+          Yes. Cryptocurrency and appreciated stock gifts are accepted through
+          Engiven. Visit our{" "}
+          <Link
+            href="/donate"
+            className="text-[var(--primary)] underline hover:text-[var(--primary-dark)]"
+          >
+            Donate page
+          </Link>{" "}
+          to give securely.
+        </>
+      ),
     },
     {
       question: "Is my donation tax-deductible?",
@@ -107,9 +120,9 @@ const FaqsSection = () => {
                     className="overflow-hidden"
                   >
                     <div className="p-5 bg-white border border-gray-200 border-t-0 rounded-b-lg">
-                      <p className="font-helvetica text-[var(--text-secondary)]">
+                      <div className="font-helvetica text-[var(--text-secondary)]">
                         {faq.answer}
-                      </p>
+                      </div>
                     </div>
                   </motion.div>
                 )}
