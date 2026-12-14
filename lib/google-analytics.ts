@@ -46,3 +46,10 @@ export function trackDonationCompleted(
 ): void {
   trackGtagEvent("donation_completed", params);
 }
+
+/** The Gathering Zeffy RSVP / ticketing thank-you (not a donation conversion). */
+export function trackGatheringRsvp(
+  params?: Record<string, string | number | boolean | undefined>
+): void {
+  trackGtagEvent("gathering_rsvp", params);
+}
