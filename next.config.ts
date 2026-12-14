@@ -24,6 +24,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/the-gathering-2027/thank-you",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'self' https://www.zeffy.com https://zeffy.com https://*.zeffy.com",
+          },
+        ],
+      },
     ];
   },
 };
