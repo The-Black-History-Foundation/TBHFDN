@@ -34,8 +34,11 @@ export function trackGtagEvent(
   window.gtag("event", eventName, params);
 }
 
-export function trackDonateClick(linkUrl: string): void {
-  trackGtagEvent("donate_click", { link_url: linkUrl });
+export function trackDonateClick(
+  linkUrl: string,
+  params?: Record<string, string | number | boolean | undefined>
+): void {
+  trackGtagEvent("donate_click", { link_url: linkUrl, ...params });
 }
 
 export function trackDonationCompleted(

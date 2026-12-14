@@ -3,6 +3,7 @@ import DonateHero from "@/components/donate/DonateHero";
 import DonateImpact from "@/components/donate/DonateImpact";
 import DonateForm from "@/components/donate/DonateForm";
 import DonateVehicleSection from "@/components/donate/DonateVehicleSection";
+import DonateOtherWaysSection from "@/components/donate/DonateOtherWaysSection";
 import NewsletterSection from "@/components/home/NewsletterSection";
 import type { Metadata } from "next";
 
@@ -40,6 +41,7 @@ export default function Donate() {
       <DonateHero />
       <DonateImpact />
       <DonateVehicleSection />
+      <DonateOtherWaysSection />
       <DonateForm />
       <NewsletterSection />
     </Layout>
