@@ -17,7 +17,8 @@ export default function GatheringThankYouTracker() {
     }
 
     const params = {
-      event_name: GATHERING_EVENT.slug,
+      event_name: "the_gathering_2027",
+      event_slug: GATHERING_EVENT.slug,
       registration_source: "zeffy",
     };
 
