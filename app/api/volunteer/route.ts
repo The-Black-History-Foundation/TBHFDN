@@ -4,6 +4,7 @@ import { Resend } from "resend";
 import { z } from "zod";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { GENERIC_FORM_ERROR, validateAntiSpam } from "@/lib/form-protection/validate";
+import { normalizeVolunteerApplicationPosition } from "@/lib/volunteer-application-positions";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -83,8 +84,14 @@ export async function POST(request: Request) {
     const availability = p.availability.trim();
     const motivation = p.motivation.trim();
     const referral = typeof p.referral === "string" ? p.referral.trim() : "";
-    const positionId = typeof p.positionId === "string" ? p.positionId.trim() : "";
-    const positionTitle = typeof p.positionTitle === "string" ? p.positionTitle.trim() : "";
+    const rawPositionId =
+      typeof p.positionId === "string" ? p.positionId.trim() : "";
+    const rawPositionTitle =
+      typeof p.positionTitle === "string" ? p.positionTitle.trim() : "";
+    const { positionId, positionTitle } = normalizeVolunteerApplicationPosition(
+      rawPositionId,
+      rawPositionTitle
+    );
 
     if (!name || !email || !city || !state || !availability || !motivation) {
       return NextResponse.json(
@@ -119,8 +126,8 @@ export async function POST(request: Request) {
       availability,
       motivation,
       referral: referral || null,
-      positionId: positionId || null,
-      positionTitle: positionTitle || null,
+      positionId,
+      positionTitle,
       submittedAt: FieldValue.serverTimestamp(),
       status: "pending",
     });
