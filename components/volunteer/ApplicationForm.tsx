@@ -9,6 +9,7 @@ import { useSearchParams } from "next/navigation";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { DEFAULT_VOLUNTEER_POSITIONS } from "@/lib/volunteer-positions";
+import { VOLUNTEER_FORM_STATIC_POSITIONS } from "@/lib/volunteer-application-positions";
 import type { VolunteerPosition } from "@/lib/types/volunteer";
 import { trackGtagEvent } from "@/lib/google-analytics";
 import { useTurnstileSiteKey } from "@/hooks/useTurnstileSiteKey";
@@ -81,7 +82,21 @@ const ApplicationForm = () => {
 
   useEffect(() => {
     const positionId = searchParams.get("position");
-    if (positionId && positions.length > 0) {
+    if (!positionId) return;
+
+    const staticPos = VOLUNTEER_FORM_STATIC_POSITIONS.find(
+      (p) => p.id === positionId
+    );
+    if (staticPos) {
+      setFormState((prev) => ({
+        ...prev,
+        positionId: staticPos.id,
+        positionTitle: staticPos.title,
+      }));
+      return;
+    }
+
+    if (positions.length > 0) {
       const pos = positions.find((p) => p.id === positionId);
       if (pos) {
         setFormState((prev) => ({
@@ -413,16 +428,25 @@ const ApplicationForm = () => {
                     onChange={(e) => {
                       const id = e.target.value;
                       const pos = positions.find((p) => p.id === id);
+                      const staticPos = VOLUNTEER_FORM_STATIC_POSITIONS.find(
+                        (p) => p.id === id
+                      );
                       setFormState((prev) => ({
                         ...prev,
                         positionId: id,
-                        positionTitle: pos?.title ?? "",
+                        positionTitle:
+                          pos?.title ?? staticPos?.title ?? "",
                       }));
                     }}
                     disabled={positionsLoading}
                     className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                   >
                     <option value="">General interest</option>
+                    {VOLUNTEER_FORM_STATIC_POSITIONS.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.title}
+                      </option>
+                    ))}
                     {positions
                       .filter((p) => !String(p.id).startsWith("default-"))
                       .map((p) => (
