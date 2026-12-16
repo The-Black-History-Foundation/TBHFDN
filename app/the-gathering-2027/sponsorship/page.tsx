@@ -33,6 +33,14 @@ export const metadata: Metadata = {
     description: pageTitle,
     images: ["/Logos/TBHF_Logo_Full Color.png"],
   },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
 };
 
 export default function Gathering2027SponsorshipPage() {

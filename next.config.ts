@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
             key: "Content-Disposition",
             value: "inline",
           },
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
         ],
       },
     ];

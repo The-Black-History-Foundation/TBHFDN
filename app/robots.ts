@@ -12,6 +12,8 @@ export default function robots(): MetadataRoute.Robots {
         '/cruise',
         '/pitch',
         '/podcast',
+        '/the-gathering-2027/sponsorship',
+        '/documents/',
       ],
     },
     sitemap: absoluteSiteUrl('/sitemap.xml'),
