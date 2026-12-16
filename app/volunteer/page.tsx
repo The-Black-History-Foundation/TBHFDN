@@ -1,11 +1,24 @@
 import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import Layout from "@/components/common/Layout";
 import VolunteerHero from "@/components/volunteer/VolunteerHero";
 import VolunteerImpact from "@/components/volunteer/VolunteerImpact";
 import VolunteerOpportunities from "@/components/volunteer/VolunteerOpportunities";
-import ApplicationForm from "@/components/volunteer/ApplicationForm";
 import NewsletterSection from "@/components/home/NewsletterSection";
+import {
+  getPublishedVolunteerPositions,
+  getVolunteerTestimonials,
+} from "@/lib/volunteer-page-data";
 import type { Metadata } from "next";
+
+const ApplicationForm = dynamic(
+  () => import("@/components/volunteer/ApplicationForm"),
+  {
+    loading: () => <div className="py-16 md:py-24 bg-white" aria-hidden />,
+  }
+);
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Volunteer | The Black History Foundation",
@@ -35,14 +48,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Volunteer() {
+export default async function Volunteer() {
+  const [positions, testimonials] = await Promise.all([
+    getPublishedVolunteerPositions(),
+    getVolunteerTestimonials(),
+  ]);
+
   return (
     <Layout>
       <VolunteerHero />
-      <VolunteerImpact />
-      <VolunteerOpportunities />
+      <VolunteerImpact initialTestimonials={testimonials} />
+      <VolunteerOpportunities initialOpportunities={positions} />
       <Suspense fallback={<div className="py-16 md:py-24 bg-white" />}>
-        <ApplicationForm />
+        <ApplicationForm initialPositions={positions} />
       </Suspense>
       <NewsletterSection />
     </Layout>

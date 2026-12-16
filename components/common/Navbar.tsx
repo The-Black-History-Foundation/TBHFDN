@@ -52,11 +52,12 @@ const Navbar = () => {
           <Image
             src={
               scrolled
-                ? "/Logos/TBHF_Logo_Black.png"
-                : "/Logos/TBHF_Main_Text.png"
+                ? "/Logos/TBHF_Logo_Black.webp"
+                : "/Logos/TBHF_Main_Text.webp"
             }
             width={200}
             height={200}
+            sizes="200px"
             loading="eager"
             priority={true}
             alt="The Black History Foundation Logo - Protecting and preserving Black history and heritage"

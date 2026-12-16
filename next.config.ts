@@ -3,8 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['cloud-1de12d.b-cdn.net'],
-    unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cloud-1de12d.b-cdn.net",
+      },
+    ],
   },
   typescript: {
     ignoreBuildErrors: true,

@@ -44,11 +44,7 @@ const VolunteerHero = () => {
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <div>
             <h1 className="font-neue-kabel font-black text-4xl md:text-5xl lg:text-6xl mb-6">
               Be a Guardian of{" "}
               <span className="text-[var(--secondary)]">Black History</span>
@@ -62,7 +58,7 @@ const VolunteerHero = () => {
               with The Black History Foundation, you play a crucial role in
               safeguarding and sharing these stories for generations to come.
             </p>
-          </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

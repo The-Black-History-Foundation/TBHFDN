@@ -2,11 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-export function useTurnstileSiteKey() {
+export function useTurnstileSiteKey(enabled = true) {
   const [siteKey, setSiteKey] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
     let cancelled = false;
 
     fetch("/api/turnstile-config")
@@ -26,7 +31,7 @@ export function useTurnstileSiteKey() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [enabled]);
 
   return { siteKey, loading };
 }

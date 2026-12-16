@@ -1,34 +1,52 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Turnstile } from "@marsidev/react-turnstile";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
-import { db } from "@/lib/firebase";
-import { DEFAULT_VOLUNTEER_POSITIONS } from "@/lib/volunteer-positions";
 import { VOLUNTEER_FORM_STATIC_POSITIONS } from "@/lib/volunteer-application-positions";
-import type { VolunteerPosition } from "@/lib/types/volunteer";
+import type { VolunteerPositionWithId } from "@/lib/volunteer-page-data";
 import { trackGtagEvent } from "@/lib/google-analytics";
 import { useTurnstileSiteKey } from "@/hooks/useTurnstileSiteKey";
+import DeferredTurnstile from "@/components/volunteer/DeferredTurnstile";
 
 const GENERIC_SUBMIT_ERROR =
   "Unable to submit your application. Please check your information and try again.";
 
-const ApplicationForm = () => {
+type ApplicationFormProps = {
+  initialPositions: VolunteerPositionWithId[];
+};
+
+const ApplicationForm = ({ initialPositions }: ApplicationFormProps) => {
   const searchParams = useSearchParams();
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
+    rootMargin: "200px 0px",
   });
 
-  const [positions, setPositions] = useState<(VolunteerPosition & { id: string })[]>([]);
-  const [positionsLoading, setPositionsLoading] = useState(true);
+  const positions = initialPositions;
+  const positionsLoading = false;
   const [formLoadedAt] = useState(() => Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
-  const { siteKey, loading: turnstileConfigLoading } = useTurnstileSiteKey();
+  const [formEngaged, setFormEngaged] = useState(false);
+
+  useEffect(() => {
+    if (inView) {
+      setFormEngaged(true);
+    }
+  }, [inView]);
+
+  useEffect(() => {
+    if (searchParams.get("position") || window.location.hash === "#apply") {
+      setFormEngaged(true);
+    }
+  }, [searchParams]);
+
+  const turnstileEnabled = formEngaged;
+  const { siteKey, loading: turnstileConfigLoading } =
+    useTurnstileSiteKey(turnstileEnabled);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileKey, setTurnstileKey] = useState(0);
   const [formState, setFormState] = useState({
@@ -45,40 +63,6 @@ const ApplicationForm = () => {
     positionId: "",
     positionTitle: "",
   });
-
-  useEffect(() => {
-    const fetchPositions = async () => {
-      if (!db) {
-        setPositions(
-          DEFAULT_VOLUNTEER_POSITIONS.map((p, i) => ({
-            id: `default-${i}`,
-            ...p,
-            order: p.order ?? i,
-          })) as (VolunteerPosition & { id: string })[]
-        );
-        setPositionsLoading(false);
-        return;
-      }
-      try {
-        const q = query(
-          collection(db, "volunteerPositions"),
-          orderBy("order", "asc")
-        );
-        const snapshot = await getDocs(q);
-        const allData = snapshot.docs.map((docSnap) => ({
-          id: docSnap.id,
-          ...docSnap.data(),
-        })) as (VolunteerPosition & { id: string })[];
-        const data = allData.filter((p) => p.published !== false);
-        setPositions(data.length > 0 ? data : DEFAULT_VOLUNTEER_POSITIONS.map((p, i) => ({ id: `default-${i}`, ...p, order: p.order ?? i })) as (VolunteerPosition & { id: string })[]);
-      } catch {
-        setPositions(DEFAULT_VOLUNTEER_POSITIONS.map((p, i) => ({ id: `default-${i}`, ...p, order: p.order ?? i })) as (VolunteerPosition & { id: string })[]);
-      } finally {
-        setPositionsLoading(false);
-      }
-    };
-    fetchPositions();
-  }, []);
 
   useEffect(() => {
     const positionId = searchParams.get("position");
@@ -555,15 +539,17 @@ const ApplicationForm = () => {
                   </label>
                 </div>
 
-                {turnstileConfigLoading ? (
+                {!turnstileEnabled ? null : turnstileConfigLoading ? (
                   <p className="mb-6 text-sm text-[var(--text-secondary)] text-center">
                     Loading security check…
                   </p>
                 ) : siteKey ? (
                   <div className="flex justify-center mb-6">
-                    <Turnstile
+                    <DeferredTurnstile
                       key={turnstileKey}
                       siteKey={siteKey}
+                      turnstileKey={turnstileKey}
+                      active={formEngaged}
                       onSuccess={(t) => setTurnstileToken(t)}
                       onExpire={() => setTurnstileToken(null)}
                       onError={() => setTurnstileToken(null)}
@@ -579,7 +565,11 @@ const ApplicationForm = () => {
                 <div className="text-center">
                   <button
                     type="submit"
-                    disabled={loading || turnstileConfigLoading || !siteKey}
+                    disabled={
+                      loading ||
+                      (turnstileEnabled &&
+                        (turnstileConfigLoading || !siteKey))
+                    }
                     className="px-8 py-3 bg-[var(--primary)] text-white rounded-md font-helvetica font-bold hover:bg-[var(--primary-dark)] transition-colors disabled:opacity-70 flex items-center justify-center mx-auto"
                   >
                     {loading ? (
