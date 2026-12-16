@@ -8,9 +8,18 @@ import {
   REMAINING_TIME,
 } from "../variables/donations";
 
-const DonateHero = () => {
+interface DonateHeroProps {
+  /** Less top padding when another block above clears the fixed navbar. */
+  compactTop?: boolean;
+}
+
+const DonateHero = ({ compactTop = false }: DonateHeroProps) => {
   return (
-    <section className="relative pt-32 pb-20 bg-[var(--primary)] text-white overflow-hidden">
+    <section
+      className={`relative pb-20 bg-[var(--primary)] text-white overflow-hidden ${
+        compactTop ? "pt-10 md:pt-12" : "pt-32"
+      }`}
+    >
       <div className="absolute inset-0 opacity-10">
         <svg width="100%" height="100%">
           <defs>
