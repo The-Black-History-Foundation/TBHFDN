@@ -38,6 +38,19 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/documents/:path*",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: "inline",
+          },
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
     ];
   },
 };
