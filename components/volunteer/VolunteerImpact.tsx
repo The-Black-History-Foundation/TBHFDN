@@ -3,48 +3,22 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import SectionHeading from "../common/SectionHeading";
-import { db } from "@/lib/firebase";
+import type { VolunteerTestimonial } from "@/lib/volunteer-page-data";
 
-const VolunteerImpact = () => {
+type VolunteerImpactProps = {
+  initialTestimonials: VolunteerTestimonial[];
+};
+
+const VolunteerImpact = ({ initialTestimonials }: VolunteerImpactProps) => {
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
 
-  const [testimonials, setTestimonials] = useState<
-    { quote: string; name: string; role: string; image: string }[]
-  >([]);
-  const [testimonialsLoading, setTestimonialsLoading] = useState(true);
+  const testimonials = initialTestimonials;
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const testimonialInterval = useRef<NodeJS.Timeout | null>(null);
-
-  useEffect(() => {
-    const fetchTestimonials = async () => {
-      if (!db) {
-        setTestimonialsLoading(false);
-        return;
-      }
-      try {
-        const testimonialsRef = collection(db, "volunteerTestimonials");
-        const q = query(testimonialsRef, orderBy("order", "asc"));
-        const snapshot = await getDocs(q);
-        const data = snapshot.docs.map((docSnap) => docSnap.data()) as {
-          quote: string;
-          name: string;
-          role: string;
-          image: string;
-        }[];
-        setTestimonials(data);
-      } catch {
-        setTestimonials([]);
-      } finally {
-        setTestimonialsLoading(false);
-      }
-    };
-    fetchTestimonials();
-  }, []);
 
   useEffect(() => {
     if (inView && testimonials.length > 0) {
@@ -159,7 +133,7 @@ const VolunteerImpact = () => {
         </div>
 
         {/* Volunteer testimonials carousel - hidden when no testimonials */}
-        {!testimonialsLoading && testimonials.length > 0 && (
+        {testimonials.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}

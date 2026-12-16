@@ -1,18 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import SectionHeading from "../common/SectionHeading";
 import Button from "../common/Button";
-import {
-  collection,
-  getDocs,
-  query,
-  orderBy,
-} from "firebase/firestore";
-import { db } from "@/lib/firebase";
-import { DEFAULT_VOLUNTEER_POSITIONS } from "@/lib/volunteer-positions";
+import type { PublicVolunteerPosition } from "@/lib/volunteer-page-data";
 
 export interface VolunteerPosition {
   id?: string;
@@ -25,60 +18,20 @@ export interface VolunteerPosition {
   published?: boolean;
 }
 
-const VolunteerOpportunities = () => {
+type VolunteerOpportunitiesProps = {
+  initialOpportunities: PublicVolunteerPosition[];
+};
+
+const VolunteerOpportunities = ({
+  initialOpportunities,
+}: VolunteerOpportunitiesProps) => {
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
 
   const [filter, setFilter] = useState("all");
-  const [opportunities, setOpportunities] = useState<VolunteerPosition[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchPositions = async () => {
-      if (!db) {
-        setOpportunities(
-          DEFAULT_VOLUNTEER_POSITIONS.map((p) => ({
-            ...p,
-            order: p.order ?? 0,
-          }))
-        );
-        setLoading(false);
-        return;
-      }
-      try {
-        const positionsRef = collection(db, "volunteerPositions");
-        const q = query(positionsRef, orderBy("order", "asc"));
-        const snapshot = await getDocs(q);
-        const allPositions: VolunteerPosition[] = snapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...(doc.data() as Omit<VolunteerPosition, "id">),
-        }));
-        const positions = allPositions.filter((p) => p.published !== false);
-        if (positions.length > 0) {
-          setOpportunities(positions);
-        } else {
-          setOpportunities(
-            DEFAULT_VOLUNTEER_POSITIONS.map((p) => ({
-              ...p,
-              order: p.order ?? 0,
-            }))
-          );
-        }
-      } catch {
-        setOpportunities(
-          DEFAULT_VOLUNTEER_POSITIONS.map((p) => ({
-            ...p,
-            order: p.order ?? 0,
-          }))
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchPositions();
-  }, []);
+  const opportunities = initialOpportunities;
 
   const filteredOpportunities =
     filter === "all"
@@ -155,11 +108,7 @@ const VolunteerOpportunities = () => {
 
         {/* Opportunities grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {loading ? (
-            <div className="col-span-full text-center py-12 font-helvetica text-[var(--text-secondary)]">
-              Loading opportunities...
-            </div>
-          ) : filteredOpportunities.length === 0 ? (
+          {filteredOpportunities.length === 0 ? (
             <div className="col-span-full text-center py-12 font-helvetica text-[var(--text-secondary)]">
               No volunteer opportunities available at this time. Check back soon!
             </div>
