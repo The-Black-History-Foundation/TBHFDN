@@ -1,5 +1,5 @@
 import Layout from "@/components/common/Layout";
-import DonateHero from "@/components/donate/DonateHero";
+import DonatePageTop from "@/components/donate/DonatePageTop";
 import DonateImpact from "@/components/donate/DonateImpact";
 import DonateForm from "@/components/donate/DonateForm";
 import DonateVehicleSection from "@/components/donate/DonateVehicleSection";
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 export default function Donate() {
   return (
     <Layout>
-      <DonateHero />
+      <DonatePageTop />
       <DonateImpact />
       <DonateVehicleSection />
       <DonateOtherWaysSection />
