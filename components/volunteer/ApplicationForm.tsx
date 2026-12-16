@@ -6,7 +6,7 @@ import { useInView } from "react-intersection-observer";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { VOLUNTEER_FORM_STATIC_POSITIONS } from "@/lib/volunteer-application-positions";
-import type { VolunteerPositionWithId } from "@/lib/volunteer-page-data";
+import type { PublicVolunteerPosition } from "@/lib/volunteer-page-data";
 import { trackGtagEvent } from "@/lib/google-analytics";
 import { useTurnstileSiteKey } from "@/hooks/useTurnstileSiteKey";
 import DeferredTurnstile from "@/components/volunteer/DeferredTurnstile";
@@ -15,7 +15,7 @@ const GENERIC_SUBMIT_ERROR =
   "Unable to submit your application. Please check your information and try again.";
 
 type ApplicationFormProps = {
-  initialPositions: VolunteerPositionWithId[];
+  initialPositions: PublicVolunteerPosition[];
 };
 
 const ApplicationForm = ({ initialPositions }: ApplicationFormProps) => {

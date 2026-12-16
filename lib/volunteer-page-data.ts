@@ -11,16 +11,42 @@ export type VolunteerTestimonial = {
 
 export type VolunteerPositionWithId = VolunteerPosition & { id: string };
 
-function defaultPositionsWithIds(): VolunteerPositionWithId[] {
-  return DEFAULT_VOLUNTEER_POSITIONS.map((p, i) => ({
-    id: `default-${i}`,
-    ...p,
-    order: p.order ?? i,
-  }));
+/** Client-safe volunteer position (no Firestore Timestamp / admin-only fields). */
+export type PublicVolunteerPosition = {
+  id: string;
+  title: string;
+  description: string;
+  commitment: string;
+  location: string;
+  category: string;
+  order?: number;
+  published?: boolean;
+};
+
+function toPublicPosition(
+  id: string,
+  data: Omit<VolunteerPosition, "id">
+): PublicVolunteerPosition {
+  return {
+    id,
+    title: data.title,
+    description: data.description,
+    commitment: data.commitment,
+    location: data.location,
+    category: data.category,
+    order: data.order,
+    published: data.published,
+  };
+}
+
+function defaultPositionsWithIds(): PublicVolunteerPosition[] {
+  return DEFAULT_VOLUNTEER_POSITIONS.map((p, i) =>
+    toPublicPosition(`default-${i}`, { ...p, order: p.order ?? i })
+  );
 }
 
 export async function getPublishedVolunteerPositions(): Promise<
-  VolunteerPositionWithId[]
+  PublicVolunteerPosition[]
 > {
   const db = getAdminDb();
   if (!db) {
@@ -33,11 +59,8 @@ export async function getPublishedVolunteerPositions(): Promise<
       .orderBy("order", "asc")
       .get();
 
-    const allPositions: VolunteerPositionWithId[] = snapshot.docs.map(
-      (doc) => ({
-        id: doc.id,
-        ...(doc.data() as Omit<VolunteerPosition, "id">),
-      })
+    const allPositions = snapshot.docs.map((doc) =>
+      toPublicPosition(doc.id, doc.data() as Omit<VolunteerPosition, "id">)
     );
 
     const published = allPositions.filter((p) => p.published !== false);

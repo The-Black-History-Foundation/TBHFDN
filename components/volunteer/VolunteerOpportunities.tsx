@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import SectionHeading from "../common/SectionHeading";
 import Button from "../common/Button";
-import type { VolunteerPositionWithId } from "@/lib/volunteer-page-data";
+import type { PublicVolunteerPosition } from "@/lib/volunteer-page-data";
 
 export interface VolunteerPosition {
   id?: string;
@@ -19,7 +19,7 @@ export interface VolunteerPosition {
 }
 
 type VolunteerOpportunitiesProps = {
-  initialOpportunities: VolunteerPositionWithId[];
+  initialOpportunities: PublicVolunteerPosition[];
 };
 
 const VolunteerOpportunities = ({
