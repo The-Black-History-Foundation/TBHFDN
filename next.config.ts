@@ -38,6 +38,15 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/documents/:path*",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: "inline",
+          },
+        ],
+      },
     ];
   },
 };

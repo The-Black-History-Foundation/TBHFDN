@@ -2,6 +2,13 @@
 export const GATHERING_REGISTRATION_URL =
   "https://www.zeffy.com/en-US/ticketing/the-gathering-13";
 
+/** Public sponsorship package PDF for The Gathering 2027. */
+export const GATHERING_2027_SPONSORSHIP_PDF_PATH =
+  "/documents/TBHF_The_Gathering_2027_Sponsorship_Package_Dec2026.pdf";
+
+export const GATHERING_2027_SPONSORSHIP_PDF_FILENAME =
+  "TBHF_The_Gathering_2027_Sponsorship_Package_Dec2026.pdf";
+
 export const GATHERING_EVENT = {
   name: "The Gathering",
   slug: "the-gathering-2027",
