@@ -1,11 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Button from "@/components/common/Button";
 import {
   GATHERING_EVENT,
   GATHERING_REGISTRATION_URL,
 } from "@/lib/the-gathering";
+
+const VENUE_IMAGE_SRC = "/images/the-gathering-2027-venue.jpg";
+const VENUE_IMAGE_WIDTH = 640;
+const VENUE_IMAGE_HEIGHT = 480;
 
 const GatheringHero = () => {
   return (
@@ -27,62 +32,86 @@ const GatheringHero = () => {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
-          <span className="inline-block py-1 px-3 rounded-full bg-[var(--secondary)] text-[var(--accent-black)] font-helvetica font-medium text-sm mb-4">
-            {GATHERING_EVENT.cesNote}
-          </span>
-          <h1 className="font-neue-kabel font-black text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">
-            {GATHERING_EVENT.name}
-          </h1>
-          <p className="font-helvetica text-lg md:text-xl text-gray-200 mb-6">
-            A fundraiser for The Black History Foundation
-          </p>
-          <ul className="font-helvetica text-base md:text-lg text-gray-100 space-y-2 mb-10">
-            <li>
-              <span className="text-[var(--secondary)] font-bold">Date: </span>
-              {GATHERING_EVENT.dateLabel}
-            </li>
-            <li>
-              <span className="text-[var(--secondary)] font-bold">Time: </span>
-              {GATHERING_EVENT.timeLabel}
-            </li>
-            <li>
-              <span className="text-[var(--secondary)] font-bold">Venue: </span>
-              {GATHERING_EVENT.venue}, {GATHERING_EVENT.city}
-            </li>
-            <li>
-              <span className="text-[var(--secondary)] font-bold">RSVP: </span>
-              {GATHERING_EVENT.rsvpLabel}
-            </li>
-            <li>
-              <span className="text-[var(--secondary)] font-bold">Capacity: </span>
-              {GATHERING_EVENT.capacity} guests
-            </li>
-          </ul>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button
-              href={GATHERING_REGISTRATION_URL}
-              variant="secondary"
-              size="lg"
-              external
-            >
-              RSVP / Register
-            </Button>
-            <Button
-              href="#sponsorship"
-              variant="outline"
-              size="lg"
-              className="border-white text-white hover:bg-white/10"
-            >
-              Sponsorship
-            </Button>
-          </div>
-        </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl lg:max-w-none"
+          >
+            <span className="inline-block py-1 px-3 rounded-full bg-[var(--secondary)] text-[var(--accent-black)] font-helvetica font-medium text-sm mb-4">
+              {GATHERING_EVENT.cesNote}
+            </span>
+            <h1 className="font-neue-kabel font-black text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">
+              {GATHERING_EVENT.name}
+            </h1>
+            <p className="font-helvetica text-lg md:text-xl text-gray-200 mb-6">
+              A fundraiser for The Black History Foundation
+            </p>
+            <ul className="font-helvetica text-base md:text-lg text-gray-100 space-y-2 mb-10">
+              <li>
+                <span className="text-[var(--secondary)] font-bold">Date: </span>
+                {GATHERING_EVENT.dateLabel}
+              </li>
+              <li>
+                <span className="text-[var(--secondary)] font-bold">Time: </span>
+                {GATHERING_EVENT.timeLabel}
+              </li>
+              <li>
+                <span className="text-[var(--secondary)] font-bold">Venue: </span>
+                {GATHERING_EVENT.venue}, {GATHERING_EVENT.city}
+              </li>
+              <li>
+                <span className="text-[var(--secondary)] font-bold">RSVP: </span>
+                {GATHERING_EVENT.rsvpLabel}
+              </li>
+              <li>
+                <span className="text-[var(--secondary)] font-bold">Capacity: </span>
+                {GATHERING_EVENT.capacity} guests
+              </li>
+            </ul>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button
+                href={GATHERING_REGISTRATION_URL}
+                variant="secondary"
+                size="lg"
+                external
+              >
+                RSVP / Register
+              </Button>
+              <Button
+                href="#sponsorship"
+                variant="outline"
+                size="lg"
+                className="border-white text-white hover:bg-white/10"
+              >
+                Sponsorship
+              </Button>
+            </div>
+          </motion.div>
+
+          <motion.figure
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="w-full max-w-[640px] mx-auto lg:mx-0 lg:ml-auto lg:justify-self-end"
+          >
+            <div className="overflow-hidden rounded-xl border border-white/20 shadow-lg shadow-black/25 bg-black/20">
+              <Image
+                src={VENUE_IMAGE_SRC}
+                alt="Foreign Exchange Lounge bar and lounge interior in Las Vegas"
+                width={VENUE_IMAGE_WIDTH}
+                height={VENUE_IMAGE_HEIGHT}
+                priority
+                sizes="(max-width: 1024px) min(100vw - 2rem, 640px), 640px"
+                className="w-full h-auto aspect-[4/3] object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 font-helvetica text-sm text-gray-300 text-center lg:text-right">
+              {GATHERING_EVENT.venue}
+            </figcaption>
+          </motion.figure>
+        </div>
       </div>
     </section>
   );
