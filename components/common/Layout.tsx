@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Navbar from "./Navbar";
+import SiteHeader from "./SiteHeader";
 import Footer from "./Footer";
 
 interface LayoutProps {
@@ -34,7 +34,7 @@ const Layout = ({ children }: LayoutProps) => {
 
   return (
     <>
-      <Navbar />
+      <SiteHeader />
       <main>{children}</main>
       <Footer />
     </>
