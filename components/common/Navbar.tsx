@@ -41,7 +41,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed left-0 right-0 z-50 transition-all duration-300 top-[var(--gathering-banner-offset,0px)] ${
         scrolled
           ? "bg-[var(--bg-primary)] bg-opacity-95 shadow-md py-2"
           : "backdrop-blur-md py-4"

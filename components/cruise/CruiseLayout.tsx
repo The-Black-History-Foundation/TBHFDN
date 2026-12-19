@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import Navbar from "../common/Navbar";
+import SiteHeader from "../common/SiteHeader";
 import Footer from "../common/Footer";
 import { motion } from "framer-motion";
 
@@ -13,7 +13,7 @@ const CruiseLayout = ({ children }: CruiseLayoutProps) => {
   return (
     <div className="min-h-screen flex flex-col bg-ocean">
       <div className="absolute top-0 left-0 w-full h-16 bg-gradient-to-b from-navy to-transparent opacity-20 z-10"></div>
-      <Navbar />
+      <SiteHeader />
 
       <main className="flex-grow">
         {/* Wave pattern at the top */}
