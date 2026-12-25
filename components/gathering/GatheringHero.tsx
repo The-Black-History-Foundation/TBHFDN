@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import Button from "@/components/common/Button";
 import {
+  GATHERING_CES_PASS_REQUEST_URL,
   GATHERING_EVENT,
   GATHERING_REGISTRATION_URL,
 } from "@/lib/the-gathering";
@@ -88,6 +89,18 @@ const GatheringHero = () => {
                 Sponsorship
               </Button>
             </div>
+            <p className="mt-6 font-helvetica text-sm text-gray-300 max-w-xl">
+              Attending CES and need badge access?{" "}
+              <a
+                href={GATHERING_CES_PASS_REQUEST_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--secondary)] font-medium underline underline-offset-2 hover:text-white transition-colors"
+              >
+                Request a complimentary CES 2027 pass
+              </a>{" "}
+              through Access to Innovation (separate from this mixer RSVP).
+            </p>
           </motion.div>
 
           <motion.figure
