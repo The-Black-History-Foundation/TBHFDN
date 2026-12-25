@@ -19,11 +19,11 @@ const GatheringRegistration = () => {
             {GATHERING_EVENT.capacity} guests.
           </p>
           <p className="font-helvetica text-[var(--text-secondary)] text-lg mb-8">
-            Reserve your spot through our secure Zeffy registration page.
+            Reserve your spot through our Luma event page.
           </p>
           {registrationUrl ? (
             <Button href={registrationUrl} variant="primary" size="lg" external>
-              RSVP on Zeffy
+              RSVP on Luma
             </Button>
           ) : (
             <p className="font-helvetica text-[var(--text-secondary)]">

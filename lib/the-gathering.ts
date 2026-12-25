@@ -1,6 +1,5 @@
-/** Zeffy ticketing page for The Gathering RSVP. */
-export const GATHERING_REGISTRATION_URL =
-  "https://www.zeffy.com/en-US/ticketing/the-gathering-13";
+/** Luma event page for The Gathering RSVP. */
+export const GATHERING_REGISTRATION_URL = "https://luma.com/iux8af6o";
 
 /** Public sponsorship package PDF for The Gathering 2027. */
 export const GATHERING_2027_SPONSORSHIP_PDF_PATH =
@@ -14,7 +13,7 @@ export const GATHERING_EVENT = {
   slug: "the-gathering-2027",
   dateLabel: "Wednesday, January 6, 2027",
   timeLabel: "8:00 PM PT",
-  /** End of the published registration window (Zeffy: 8:00 PM – 11:00 PM PST). */
+  /** End of the published registration window (8:00 PM – 11:00 PM PST). */
   timeEndLabel: "11:00 PM PT",
   venue: "Foreign Exchange",
   city: "Las Vegas",

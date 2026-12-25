@@ -93,7 +93,7 @@ export default function GatheringThankYouPage() {
           </ul>
 
           <p className="font-helvetica text-sm text-[var(--text-secondary)] mb-8">
-            A confirmation message from Zeffy should arrive in your inbox
+            A confirmation message from Luma should arrive in your inbox
             shortly.
           </p>
 
