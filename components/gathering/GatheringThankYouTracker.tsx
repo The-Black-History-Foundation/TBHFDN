@@ -5,7 +5,7 @@ import { trackGatheringRsvp } from "@/lib/google-analytics";
 import { GATHERING_EVENT } from "@/lib/the-gathering";
 
 /**
- * Fires gathering_rsvp once when gtag is available (including inside Zeffy embed iframes).
+ * Fires gathering_rsvp once when gtag is available on the thank-you page.
  * Does not fire donation_completed or Google Ads donation conversions.
  */
 export default function GatheringThankYouTracker() {
@@ -19,7 +19,7 @@ export default function GatheringThankYouTracker() {
     const params = {
       event_name: "the_gathering_2027",
       event_slug: GATHERING_EVENT.slug,
-      registration_source: "zeffy",
+      registration_source: "luma",
     };
 
     const fire = (): boolean => {
