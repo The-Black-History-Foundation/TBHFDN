@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
         '/pitch',
         '/podcast',
         '/the-gathering-2027/sponsorship',
+        '/the-gathering-2027/marketing-kit',
         '/documents/',
       ],
     },
