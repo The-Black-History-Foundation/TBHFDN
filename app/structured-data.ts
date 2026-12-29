@@ -1,4 +1,9 @@
 import { absoluteSiteUrl, getSiteUrl } from '@/lib/site';
+import {
+  GATHERING_EVENT,
+  GATHERING_EVENT_END_ISO,
+  GATHERING_EVENT_START_ISO,
+} from '@/lib/the-gathering';
 
 export function generateOrganizationSchema() {
   const siteUrl = getSiteUrl();
@@ -61,5 +66,38 @@ export function generateNonprofitSchema() {
       'https://instagram.com/blackhistorydao',
       'https://www.linkedin.com/company/black-history-dao/'
     ]
+  };
+}
+
+const gatheringPageDescription =
+  'The Gathering on Wednesday, January 6, 2027 in the Las Vegas Arts District during CES week—a fundraiser for The Black History Foundation honoring Black history makers and innovators.';
+
+export function generateGatheringEventSchema() {
+  const siteUrl = getSiteUrl();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: GATHERING_EVENT.name,
+    description: gatheringPageDescription,
+    startDate: GATHERING_EVENT_START_ISO,
+    endDate: GATHERING_EVENT_END_ISO,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: GATHERING_EVENT.venue,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: GATHERING_EVENT.city,
+        addressRegion: 'NV',
+        addressCountry: 'US',
+      },
+    },
+    url: absoluteSiteUrl(`/${GATHERING_EVENT.slug}`),
+    organizer: {
+      '@type': 'Organization',
+      name: 'The Black History Foundation',
+      url: siteUrl,
+    },
   };
 }

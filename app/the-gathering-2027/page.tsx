@@ -6,9 +6,10 @@ import GatheringRegistration from "@/components/gathering/GatheringRegistration"
 import GatheringSponsorship from "@/components/gathering/GatheringSponsorship";
 import GatheringDonateCta from "@/components/gathering/GatheringDonateCta";
 import type { Metadata } from "next";
+import { generateGatheringEventSchema } from "@/app/structured-data";
 
 const pageDescription =
-  "Join The Gathering on Wednesday, January 6, 2027 at Foreign Exchange in Las Vegas during CES week—a fundraiser for The Black History Foundation honoring Black history makers and innovators.";
+  "The Gathering on Wednesday, January 6, 2027 in the Las Vegas Arts District during CES week—a fundraiser for The Black History Foundation honoring Black history makers and innovators.";
 
 export const metadata: Metadata = {
   title: "The Gathering 2027 | The Black History Foundation",
@@ -42,6 +43,12 @@ export const metadata: Metadata = {
 export default function TheGathering2027Page() {
   return (
     <Layout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateGatheringEventSchema()),
+        }}
+      />
       <GatheringHero />
       <GatheringAbout />
       <GatheringHonorees />

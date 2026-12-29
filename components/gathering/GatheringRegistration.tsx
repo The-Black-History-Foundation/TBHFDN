@@ -2,7 +2,9 @@ import Button from "@/components/common/Button";
 import {
   GATHERING_CES_PASS_REQUEST_URL,
   GATHERING_EVENT,
+  GATHERING_LOCATION_DISCLOSURE,
   GATHERING_REGISTRATION_URL,
+  GATHERING_WAITLIST_CTA_LABEL,
 } from "@/lib/the-gathering";
 
 const GatheringRegistration = () => {
@@ -15,17 +17,29 @@ const GatheringRegistration = () => {
           <h2 className="font-neue-kabel font-black text-3xl md:text-4xl text-[var(--text-primary)] mb-4">
             Registration &amp; RSVP
           </h2>
+          {GATHERING_EVENT.soldOut ? (
+            <p
+              className="mb-6 inline-flex items-center justify-center rounded-lg border-2 border-[var(--primary)] bg-[var(--primary)] px-5 py-2 font-neue-kabel text-lg font-black uppercase tracking-wide text-white"
+              role="status"
+            >
+              Sold out
+            </p>
+          ) : null}
           <p className="font-helvetica text-[var(--text-secondary)] text-lg mb-4">
             {GATHERING_EVENT.rsvpLabel}. Capacity is limited to{" "}
             {GATHERING_EVENT.capacity} guests.
           </p>
-          <p className="font-helvetica text-[var(--text-secondary)] text-lg mb-8">
+          <p className="font-helvetica text-[var(--text-secondary)] text-lg mb-2">
             The Gathering on January 6 is a separate, free CES-week networking
-            mixer. Reserve your spot through our Luma event page.
+            mixer in the {GATHERING_EVENT.venue}, {GATHERING_EVENT.city}. Join
+            the waitlist on Luma if spots open up.
+          </p>
+          <p className="font-helvetica text-[var(--text-secondary)] text-base mb-8">
+            {GATHERING_LOCATION_DISCLOSURE}
           </p>
           {registrationUrl ? (
             <Button href={registrationUrl} variant="primary" size="lg" external>
-              RSVP on Luma
+              {GATHERING_WAITLIST_CTA_LABEL}
             </Button>
           ) : (
             <p className="font-helvetica text-[var(--text-secondary)]">
