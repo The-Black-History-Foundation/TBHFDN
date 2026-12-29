@@ -1,5 +1,12 @@
-/** Luma event page for The Gathering RSVP. */
+/** Luma waitlist page when The Gathering is sold out. */
 export const GATHERING_REGISTRATION_URL = "https://luma.com/iux8af6o";
+
+/** Primary CTA label for registration / waitlist links on the event page. */
+export const GATHERING_WAITLIST_CTA_LABEL = "Join the Waitlist";
+
+/** Shown near the published location on the event page. */
+export const GATHERING_LOCATION_DISCLOSURE =
+  "The exact location will be disclosed to accepted RSVPs.";
 
 /** Google Form to request a complimentary CES 2027 Standard Pass (Access to Innovation). */
 export const GATHERING_CES_PASS_REQUEST_URL =
@@ -19,11 +26,12 @@ export const GATHERING_EVENT = {
   timeLabel: "8:00 PM PT",
   /** End of the published registration window (8:00 PM – 11:00 PM PST). */
   timeEndLabel: "11:00 PM PT",
-  venue: "Foreign Exchange",
+  venue: "Las Vegas Arts District",
   city: "Las Vegas",
   cesNote: "During CES week",
   capacity: 100,
-  rsvpLabel: "Free RSVP with optional donation",
+  rsvpLabel: "Sold out — join the waitlist",
+  soldOut: true,
 } as const;
 
 /** Pacific Standard Time (UTC−8) on the event date — Las Vegas uses PST in early January. */

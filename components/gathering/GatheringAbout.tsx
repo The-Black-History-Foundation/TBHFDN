@@ -15,7 +15,7 @@ const GatheringAbout = () => {
             description="The Gathering is a fundraiser for The Black History Foundation, bringing our community together during CES week in Las Vegas to honor Black history makers and innovators across generations."
           />
           <p className="font-helvetica text-[var(--text-secondary)] text-lg leading-relaxed text-center">
-            Join us for an evening at {GATHERING_EVENT.venue} as we recognize those who
+            Join us for an evening in the {GATHERING_EVENT.venue} as we recognize those who
             have shaped Black history, those driving innovation today, and the next
             generation carrying the work forward.
           </p>

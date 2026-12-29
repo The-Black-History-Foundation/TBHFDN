@@ -6,7 +6,9 @@ import Button from "@/components/common/Button";
 import {
   GATHERING_CES_PASS_REQUEST_URL,
   GATHERING_EVENT,
+  GATHERING_LOCATION_DISCLOSURE,
   GATHERING_REGISTRATION_URL,
+  GATHERING_WAITLIST_CTA_LABEL,
 } from "@/lib/the-gathering";
 
 const VENUE_IMAGE_SRC = "/images/the-gathering-2027-venue.jpg";
@@ -43,6 +45,14 @@ const GatheringHero = () => {
             <span className="inline-block py-1 px-3 rounded-full bg-[var(--secondary)] text-[var(--accent-black)] font-helvetica font-medium text-sm mb-4">
               {GATHERING_EVENT.cesNote}
             </span>
+            {GATHERING_EVENT.soldOut ? (
+              <p
+                className="mb-4 inline-flex items-center rounded-lg border-2 border-[var(--secondary)] bg-[var(--secondary)] px-4 py-2 font-neue-kabel text-lg font-black uppercase tracking-wide text-[var(--accent-black)] md:text-xl"
+                role="status"
+              >
+                Sold out
+              </p>
+            ) : null}
             <h1 className="font-neue-kabel font-black text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">
               {GATHERING_EVENT.name}
             </h1>
@@ -59,8 +69,11 @@ const GatheringHero = () => {
                 {GATHERING_EVENT.timeLabel}
               </li>
               <li>
-                <span className="text-[var(--secondary)] font-bold">Venue: </span>
+                <span className="text-[var(--secondary)] font-bold">Location: </span>
                 {GATHERING_EVENT.venue}, {GATHERING_EVENT.city}
+                <span className="block mt-1 text-sm text-gray-300 font-normal">
+                  {GATHERING_LOCATION_DISCLOSURE}
+                </span>
               </li>
               <li>
                 <span className="text-[var(--secondary)] font-bold">RSVP: </span>
@@ -78,7 +91,7 @@ const GatheringHero = () => {
                 size="lg"
                 external
               >
-                RSVP / Register
+                {GATHERING_WAITLIST_CTA_LABEL}
               </Button>
               <Button
                 href="#sponsorship"
@@ -112,7 +125,7 @@ const GatheringHero = () => {
             <div className="overflow-hidden rounded-xl border border-white/20 shadow-lg shadow-black/25 bg-black/20">
               <Image
                 src={VENUE_IMAGE_SRC}
-                alt="Foreign Exchange Lounge bar and lounge interior in Las Vegas"
+                alt="Las Vegas lounge interior"
                 width={VENUE_IMAGE_WIDTH}
                 height={VENUE_IMAGE_HEIGHT}
                 priority
