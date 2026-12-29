@@ -178,3 +178,5 @@ This project is licensed under the MIT License.
 
 - Design inspired by modern non-profit websites
 - Images from various sources (placeholder images used for demonstration)
+
+<!-- deploy trigger 2026-12-29 -->
