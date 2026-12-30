@@ -118,21 +118,37 @@ const NewsletterSection = () => {
             {!subscribed && !pendingConfirm ? (
               <form
                 onSubmit={handleSubmit}
-                className="flex flex-col sm:flex-row gap-4"
+                className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-4"
               >
                 {error && (
-                  <div className="w-full basis-full text-amber-200 text-sm mb-2">
+                  <div
+                    id="newsletter-error"
+                    role="alert"
+                    className="w-full basis-full text-amber-200 text-sm mb-2"
+                  >
                     {error}
                   </div>
                 )}
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  required
-                  className="flex-grow px-4 py-3 rounded-md bg-white bg-opacity-20 border border-white border-opacity-30 placeholder-white placeholder-opacity-75 focus:outline-none focus:ring-2 focus:ring-white text-white backdrop-blur-sm"
-                />
+                <div className="flex-grow text-left">
+                  <label
+                    htmlFor="newsletter-email"
+                    className="block font-helvetica font-bold mb-2"
+                  >
+                    Email address
+                  </label>
+                  <input
+                    id="newsletter-email"
+                    name="email"
+                    autoComplete="email"
+                    aria-describedby={error ? "newsletter-error" : undefined}
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    required
+                    className="w-full px-4 py-3 rounded-md bg-white bg-opacity-20 border border-white border-opacity-30 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--secondary)] backdrop-blur-sm"
+                  />
+                </div>
                 <button
                   type="submit"
                   disabled={loading}

@@ -92,6 +92,14 @@ const EducationalResources = () => {
     fetchCards();
   }, []);
 
+  const handleTabKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const next = activeTab === "videos" ? "documents" : "videos";
+    setActiveTab(next);
+    document.getElementById(`resources-tab-${next}`)?.focus();
+  };
+
   return (
     <>
     <section id="resources" className="py-20 bg-[var(--bg-secondary)]">
@@ -119,8 +127,19 @@ const EducationalResources = () => {
 
         {/* Tab Navigation */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex rounded-lg border border-gray-200 p-1">
+          <div
+            role="tablist"
+            aria-label="Resource type"
+            onKeyDown={handleTabKeyDown}
+            className="inline-flex rounded-lg border border-gray-200 p-1"
+          >
             <button
+              type="button"
+              role="tab"
+              id="resources-tab-videos"
+              aria-selected={activeTab === "videos"}
+              aria-controls="resources-panel"
+              tabIndex={activeTab === "videos" ? 0 : -1}
               onClick={() => setActiveTab("videos")}
               className={`px-6 py-2 rounded-md text-sm font-medium transition-all ${
                 activeTab === "videos"
@@ -131,6 +150,12 @@ const EducationalResources = () => {
               Videos
             </button>
             <button
+              type="button"
+              role="tab"
+              id="resources-tab-documents"
+              aria-selected={activeTab === "documents"}
+              aria-controls="resources-panel"
+              tabIndex={activeTab === "documents" ? 0 : -1}
               onClick={() => setActiveTab("documents")}
               className={`px-6 py-2 rounded-md text-sm font-medium transition-all ${
                 activeTab === "documents"
@@ -144,7 +169,13 @@ const EducationalResources = () => {
         </div>
 
         {/* Content Area */}
-        <div className="max-w-5xl mx-auto">
+        <div
+          role="tabpanel"
+          id="resources-panel"
+          aria-labelledby={`resources-tab-${activeTab}`}
+          tabIndex={0}
+          className="max-w-5xl mx-auto"
+        >
           {/* Videos Tab */}
           {activeTab === "videos" && (
             <motion.div

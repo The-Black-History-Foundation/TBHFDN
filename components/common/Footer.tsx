@@ -15,7 +15,6 @@ const Footer = () => {
     aboutUs: [
       { name: "Our Mission", path: "/about#mission" },
       { name: "Our Team", path: "/about#team" },
-      { name: "History", path: "/about#history" },
       { name: "FAQs", path: "/about#faqs" },
     ],
     getInvolved: [
@@ -78,9 +77,9 @@ const Footer = () => {
           <div className="md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* About Us Column */}
             <div>
-              <h4 className="font-neue-kabel text-[var(--secondary)] mb-4">
+              <h2 className="font-neue-kabel text-xl md:text-2xl text-[var(--secondary)] mb-4">
                 About Us
-              </h4>
+              </h2>
               <ul className="space-y-2">
                 {footerLinks.aboutUs.map((link) => (
                   <li key={link.name}>
@@ -97,9 +96,9 @@ const Footer = () => {
 
             {/* Get Involved Column */}
             <div>
-              <h4 className="font-neue-kabel text-[var(--secondary)] mb-4">
+              <h2 className="font-neue-kabel text-xl md:text-2xl text-[var(--secondary)] mb-4">
                 Get Involved
-              </h4>
+              </h2>
               <ul className="space-y-2">
                 {footerLinks.getInvolved.map((link) => (
                   <li key={link.name}>
@@ -129,9 +128,9 @@ const Footer = () => {
 
             {/* Contact Column */}
             <div>
-              <h4 className="font-neue-kabel text-[var(--secondary)] mb-4">
+              <h2 className="font-neue-kabel text-xl md:text-2xl text-[var(--secondary)] mb-4">
                 Contact
-              </h4>
+              </h2>
               <ul className="space-y-2">
                 {footerLinks.contact.map((link) => (
                   <li key={link.name}>

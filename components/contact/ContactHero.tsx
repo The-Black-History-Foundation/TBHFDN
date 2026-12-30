@@ -46,15 +46,15 @@ const ContactHero = () => {
                   />
                 </svg>
               </div>
-              <h3 className="font-neue-kabel font-bold text-lg mb-2">
+              <h2 className="font-neue-kabel font-bold text-lg mb-2">
                 Email Us
-              </h3>
+              </h2>
               <p className="font-helvetica text-[var(--text-secondary)]">
                 <a
-                  href="mailto:info@blackhistoryfoundation.org"
-                  className="hover:text-[var(--primary)]"
+                  href="mailto:info@theblackhistoryfoundation.org"
+                  className="break-all hover:text-[var(--primary)]"
                 >
-                  info@blackhistoryfoundation.org
+                  info@theblackhistoryfoundation.org
                 </a>
               </p>
             </div>
@@ -76,9 +76,9 @@ const ContactHero = () => {
                   />
                 </svg>
               </div>
-              <h3 className="font-neue-kabel font-bold text-lg mb-2">
+              <h2 className="font-neue-kabel font-bold text-lg mb-2">
                 Call Us
-              </h3>
+              </h2>
               <p className="font-helvetica text-[var(--text-secondary)]">
                 <a
                   href="tel:+16615246674"
@@ -112,9 +112,9 @@ const ContactHero = () => {
                   />
                 </svg>
               </div>
-              <h3 className="font-neue-kabel font-bold text-lg mb-2">
+              <h2 className="font-neue-kabel font-bold text-lg mb-2">
                 Our Office
-              </h3>
+              </h2>
               <p className="font-helvetica text-[var(--text-secondary)]">
                 30 N. Gould St, STE R, Sheridan, Wyoming 82801
               </p>

@@ -191,12 +191,13 @@ const ProgramDetails = () => {
 
         {/* Program tabs */}
         <div className="mt-12 border-b border-gray-200 overflow-x-auto" id="programs-nav">
-          <nav className="table scroll-mt-24 min-w-max w-full -mb-px">
+          <nav className="table min-w-max w-full -mb-px">
             <div className="table-row">
             {Object.keys(programs).map((key) => (
               <a
                 key={key}
                 href={`#${key}`}
+                aria-current={activeTab === key ? "true" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
                   handleTabClick(key);
@@ -220,7 +221,7 @@ const ProgramDetails = () => {
           {Object.keys(programs).map((key) => (
             <div
               key={key}
-              className={`${activeTab === key ? "block" : "hidden"} scroll-mt-24`}
+              className={activeTab === key ? "block" : "hidden"}
               id={key}
             >
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">

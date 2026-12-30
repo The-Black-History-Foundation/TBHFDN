@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import SectionHeading from "../common/SectionHeading";
@@ -56,6 +57,7 @@ const VolunteerOpportunities = ({
         <div className="mt-8 mb-12 flex flex-wrap justify-center gap-4">
           <button
             onClick={() => setFilter("all")}
+            aria-pressed={filter === "all"}
             className={`px-5 py-2 rounded-full font-helvetica transition-colors ${
               filter === "all"
                 ? "bg-[var(--primary)] text-white"
@@ -66,6 +68,7 @@ const VolunteerOpportunities = ({
           </button>
           <button
             onClick={() => setFilter("research")}
+            aria-pressed={filter === "research"}
             className={`px-5 py-2 rounded-full font-helvetica transition-colors ${
               filter === "research"
                 ? "bg-[var(--primary)] text-white"
@@ -76,6 +79,7 @@ const VolunteerOpportunities = ({
           </button>
           <button
             onClick={() => setFilter("outreach")}
+            aria-pressed={filter === "outreach"}
             className={`px-5 py-2 rounded-full font-helvetica transition-colors ${
               filter === "outreach"
                 ? "bg-[var(--primary)] text-white"
@@ -86,6 +90,7 @@ const VolunteerOpportunities = ({
           </button>
           <button
             onClick={() => setFilter("education")}
+            aria-pressed={filter === "education"}
             className={`px-5 py-2 rounded-full font-helvetica transition-colors ${
               filter === "education"
                 ? "bg-[var(--primary)] text-white"
@@ -96,6 +101,7 @@ const VolunteerOpportunities = ({
           </button>
           <button
             onClick={() => setFilter("digital")}
+            aria-pressed={filter === "digital"}
             className={`px-5 py-2 rounded-full font-helvetica transition-colors ${
               filter === "digital"
                 ? "bg-[var(--primary)] text-white"
@@ -110,7 +116,9 @@ const VolunteerOpportunities = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredOpportunities.length === 0 ? (
             <div className="col-span-full text-center py-12 font-helvetica text-[var(--text-secondary)]">
-              No volunteer opportunities available at this time. Check back soon!
+              {opportunities.length === 0
+                ? "No volunteer opportunities available at this time. Check back soon!"
+                : `No ${filter} openings right now. Choose All Opportunities to see our other openings.`}
             </div>
           ) : (
             filteredOpportunities.map((opportunity, index) => (
@@ -148,12 +156,17 @@ const VolunteerOpportunities = ({
                     <span className="font-bold">Time:</span>{" "}
                     {opportunity.commitment}
                   </div>
-                  <a
-                    href="#apply"
+                  <Link
+                    href={
+                      opportunity.id
+                        ? `/volunteer?position=${encodeURIComponent(opportunity.id)}#apply`
+                        : "#apply"
+                    }
+                    aria-label={`Apply for ${opportunity.title}`}
                     className="font-helvetica font-medium text-[var(--primary)] hover:text-[var(--primary-dark)] transition-colors"
                   >
                     Apply →
-                  </a>
+                  </Link>
                 </div>
               </div>
             </motion.div>

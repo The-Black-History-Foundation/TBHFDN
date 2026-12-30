@@ -2,6 +2,7 @@
 
 import { ReactNode } from "react";
 import SiteHeader from "../common/SiteHeader";
+import SkipLink from "../common/SkipLink";
 import Footer from "../common/Footer";
 import { motion } from "framer-motion";
 
@@ -13,9 +14,10 @@ const CruiseLayout = ({ children }: CruiseLayoutProps) => {
   return (
     <div className="min-h-screen flex flex-col bg-ocean">
       <div className="absolute top-0 left-0 w-full h-16 bg-gradient-to-b from-navy to-transparent opacity-20 z-10"></div>
+      <SkipLink />
       <SiteHeader />
 
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
         {/* Wave pattern at the top */}
         <div className="relative">
           <div className="absolute top-0 left-0 w-full h-8 overflow-hidden">
