@@ -17,10 +17,10 @@ const GatheringAnnouncementBanner = forwardRef<HTMLDivElement>(
         role="region"
         aria-label={`${GATHERING_EVENT.name} announcement`}
       >
-        <div className="container mx-auto px-3 sm:px-4 py-2 sm:py-2.5">
+        <div className="container mx-auto px-3 sm:px-4">
           <Link
             href={href}
-            className="group flex items-center justify-center gap-2 sm:gap-3 min-h-[44px] text-center font-helvetica text-xs sm:text-sm leading-snug text-white hover:text-[var(--secondary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--secondary)] rounded-sm"
+            className="group flex items-center justify-center gap-2 sm:gap-3 min-h-[36px] text-center font-helvetica text-xs sm:text-sm leading-snug text-white hover:text-[var(--secondary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--secondary)] rounded-sm"
           >
             <span className="font-neue-kabel font-bold text-[var(--secondary)] shrink-0">
               {GATHERING_EVENT.name}
