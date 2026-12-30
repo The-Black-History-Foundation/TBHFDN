@@ -27,7 +27,7 @@ const GetInvolvedSection = () => {
   });
 
   const [volunteering, setVolunteering] = useState<
-    { title: string; description: string; icon: string; commitment?: string }[]
+    { id?: string; title: string; description: string; icon: string; commitment?: string }[]
   >([]);
   const [loading, setLoading] = useState(true);
   const [testimonials, setTestimonials] = useState<
@@ -39,7 +39,8 @@ const GetInvolvedSection = () => {
     const fetchPositions = async () => {
       if (!db) {
         setVolunteering(
-          DEFAULT_VOLUNTEER_POSITIONS.slice(0, 4).map((p) => ({
+          DEFAULT_VOLUNTEER_POSITIONS.slice(0, 4).map((p, i) => ({
+            id: `default-${i}`,
             title: p.title,
             description: p.description,
             icon: CATEGORY_ICONS[p.category] ?? "📋",
@@ -56,11 +57,16 @@ const GetInvolvedSection = () => {
         const allPositions = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
-        })) as { title: string; description: string; category: string; commitment?: string; published?: boolean }[];
+        })) as { id?: string; title: string; description: string; category: string; commitment?: string; published?: boolean }[];
         const positions = allPositions.filter((p) => p.published !== false);
-        const display = (positions.length > 0 ? positions : DEFAULT_VOLUNTEER_POSITIONS)
+        const display = (
+          positions.length > 0
+            ? positions
+            : DEFAULT_VOLUNTEER_POSITIONS.map((p, i) => ({ ...p, id: `default-${i}` }))
+        )
           .slice(0, 4)
           .map((p) => ({
+            id: p.id,
             title: p.title,
             description: p.description,
             icon: CATEGORY_ICONS[p.category] ?? "📋",
@@ -69,7 +75,8 @@ const GetInvolvedSection = () => {
         setVolunteering(display);
       } catch {
         setVolunteering(
-          DEFAULT_VOLUNTEER_POSITIONS.slice(0, 4).map((p) => ({
+          DEFAULT_VOLUNTEER_POSITIONS.slice(0, 4).map((p, i) => ({
+            id: `default-${i}`,
             title: p.title,
             description: p.description,
             icon: CATEGORY_ICONS[p.category] ?? "📋",
@@ -176,7 +183,12 @@ const GetInvolvedSection = () => {
                   </p>
                 )}
                 <Link
-                  href="/volunteer#apply"
+                  href={
+                    item.id
+                      ? `/volunteer?position=${encodeURIComponent(item.id)}#apply`
+                      : "/volunteer#apply"
+                  }
+                  aria-label={`Apply for ${item.title}`}
                   className="font-helvetica font-medium text-[var(--secondary)] hover:text-white transition-colors inline-flex items-center gap-1"
                 >
                   Apply →
@@ -240,18 +252,25 @@ const GetInvolvedSection = () => {
               </AnimatePresence>
 
               {/* Dots navigation */}
-              <div className="flex justify-center mt-6 space-x-2">
+              <div className="flex flex-wrap justify-center mt-4">
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
+                    type="button"
                     onClick={() => setActiveTestimonial(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      activeTestimonial === index
-                        ? "bg-[var(--secondary)] w-8"
-                        : "bg-white bg-opacity-50"
-                    }`}
+                    className="flex h-11 min-w-[44px] items-center justify-center px-1.5"
                     aria-label={`Go to testimonial ${index + 1}`}
-                  />
+                    aria-current={activeTestimonial === index ? "true" : undefined}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-3 rounded-full transition-all ${
+                        activeTestimonial === index
+                          ? "bg-[var(--secondary)] w-8"
+                          : "bg-white bg-opacity-50 w-3"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
