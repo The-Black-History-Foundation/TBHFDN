@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import SiteHeader from "./SiteHeader";
+import SkipLink from "./SkipLink";
 import Footer from "./Footer";
 
 interface LayoutProps {
@@ -34,8 +35,9 @@ const Layout = ({ children }: LayoutProps) => {
 
   return (
     <>
+      <SkipLink />
       <SiteHeader />
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1} className="outline-none">{children}</main>
       <Footer />
     </>
   );
