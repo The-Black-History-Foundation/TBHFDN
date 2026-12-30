@@ -431,13 +431,11 @@ const ApplicationForm = ({ initialPositions }: ApplicationFormProps) => {
                         {p.title}
                       </option>
                     ))}
-                    {positions
-                      .filter((p) => !String(p.id).startsWith("default-"))
-                      .map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.title}
-                        </option>
-                      ))}
+                    {positions.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.title}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
