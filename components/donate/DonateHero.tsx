@@ -54,6 +54,11 @@ const DonateHero = ({ compactTop = false }: DonateHeroProps) => {
               Black history for future generations. Every contribution, no
               matter the size, makes a meaningful impact on our work.
             </p>
+
+            <p className="font-helvetica text-base text-gray-200 mb-8 leading-relaxed">
+              The Black History Foundation is a 501(c)(3) nonprofit (EIN
+              93-2176256). Gifts are tax-deductible to the extent allowed by law.
+            </p>
           </motion.div>
 
           {/* <motion.div
