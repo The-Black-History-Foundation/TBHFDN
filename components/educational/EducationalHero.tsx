@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const EducationalHero = () => {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center bg-gradient-to-br from-[var(--primary-dark)] to-[var(--primary)] text-white overflow-hidden">
+    <section className="relative min-h-[70vh] pt-[calc(var(--gathering-banner-offset,0px)+60px)] flex items-center justify-center bg-gradient-to-br from-[var(--primary-dark)] to-[var(--primary)] text-white overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-[url('/handunderfire.svg')] bg-no-repeat bg-center bg-contain"></div>
