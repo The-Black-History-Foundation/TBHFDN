@@ -44,11 +44,11 @@ const Navbar = () => {
       className={`fixed left-0 right-0 z-50 transition-all duration-300 top-[var(--gathering-banner-offset,0px)] ${
         scrolled
           ? "bg-[var(--bg-primary)] bg-opacity-95 shadow-md py-2"
-          : "backdrop-blur-md py-4"
+          : "backdrop-blur-md py-2"
       }`}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
-        <Link href="/" className="flex items-center">
+        <Link href="/" className="flex items-center shrink-0">
           <Image
             src={
               scrolled
@@ -61,12 +61,12 @@ const Navbar = () => {
             loading="eager"
             priority={true}
             alt="The Black History Foundation Logo - Protecting and preserving Black history and heritage"
-            className="transition-opacity duration-300"
+            className="h-11 w-auto max-w-none transition-opacity duration-300"
           />
         </Link>
 
-        <nav className="hidden md:flex items-center justify-center flex-1 mx-8">
-          <div className="flex items-center justify-center space-x-10">
+        <nav className="hidden md:flex items-center justify-center flex-1 mx-4 lg:mx-8">
+          <div className="flex items-center justify-center space-x-2 lg:space-x-10">
             {navLinks.map((link) =>
               "external" in link && link.external ? (
                 <a
