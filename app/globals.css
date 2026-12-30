@@ -150,6 +150,8 @@ html {
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keep in-page link targets clear of the fixed banner and menu bar. */
+    scroll-padding-top: calc(var(--gathering-banner-offset, 0px) + 80px);
   }
   
   body {
