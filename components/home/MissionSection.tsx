@@ -32,9 +32,9 @@ const MissionSection = () => {
                 viewport={{ once: true }}
                 className="absolute -bottom-10 -right-10 bg-[var(--primary)] text-white p-6 rounded-lg max-w-xs hidden md:block"
               >
-                <h3 className="font-neue-kabel font-bold text-xl mb-2">
+                <p className="font-neue-kabel !font-bold !leading-tight text-xl mb-2">
                   Your Support Makes a Difference
-                </h3>
+                </p>
                 <p className="font-helvetica text-sm">
                   Help us digitize documents, restore landmarks, and fund
                   educational programs that keep Black history alive.
