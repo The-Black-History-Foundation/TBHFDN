@@ -23,7 +23,7 @@ const YearEndGivingBanner = () => {
             <p className="font-helvetica text-base md:text-lg text-gray-200 mb-0 leading-relaxed">
               Your year-end gift helps The Black History Foundation preserve
               and share Black history for future generations. TBHF is a 501(c)(3)
-              nonprofit (EIN 93-2176256); gifts are tax-deductible to the extent
+              nonprofit; gifts are tax-deductible to the extent
               allowed by law.
             </p>
           </div>
