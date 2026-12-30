@@ -84,6 +84,7 @@ const Navbar = () => {
                     {link.name}
                   </span>
                   <span
+                    aria-hidden="true"
                     className={`absolute top-0 left-0 right-0 px-2 py-1 block transition-all duration-300 ease-in-out
                   ${scrolled ? "text-[var(--primary)]" : "text-[var(--secondary)]"}
                   opacity-0 filter blur-none
@@ -111,6 +112,7 @@ const Navbar = () => {
 
                 {/* Blurred text that appears on hover with animation */}
                 <span
+                  aria-hidden="true"
                   className={`absolute top-0 left-0 right-0 px-2 py-1 block transition-all duration-300 ease-in-out
                   ${scrolled ? "text-[var(--primary)]" : "text-[var(--secondary)]"}
                   opacity-0 filter blur-none
@@ -143,6 +145,7 @@ const Navbar = () => {
           className="md:hidden flex items-center p-2"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
         >
           {isOpen ? (
             <X
