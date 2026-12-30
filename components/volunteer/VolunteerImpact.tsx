@@ -183,18 +183,25 @@ const VolunteerImpact = ({ initialTestimonials }: VolunteerImpactProps) => {
               </AnimatePresence>
 
               {/* Dots navigation */}
-              <div className="flex justify-center mt-6 space-x-2">
+              <div className="flex flex-wrap justify-center mt-4">
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
+                    type="button"
                     onClick={() => setActiveTestimonial(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      activeTestimonial === index
-                        ? "bg-[var(--primary)] w-8"
-                        : "bg-gray-300"
-                    }`}
+                    className="flex h-11 min-w-[44px] items-center justify-center px-1.5"
                     aria-label={`Go to testimonial ${index + 1}`}
-                  />
+                    aria-current={activeTestimonial === index ? "true" : undefined}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-3 rounded-full transition-all ${
+                        activeTestimonial === index
+                          ? "bg-[var(--primary)] w-8"
+                          : "bg-gray-500 w-3"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
