@@ -36,9 +36,9 @@ const MissionVision = () => {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="absolute -bottom-6 -right-6 bg-[var(--accent-black)] text-white p-8 rounded-lg max-w-xs hidden md:block"
               >
-                <h3 className="font-neue-kabel font-bold text-xl mb-2 text-[var(--secondary)]">
+                <p className="font-neue-kabel !font-bold !leading-tight text-xl mb-2 text-[var(--secondary)]">
                   Our Values
-                </h3>
+                </p>
                 <ul className="font-helvetica text-sm space-y-2">
                   <li className="flex items-center">
                     <span className="mr-2 text-[var(--secondary)]">✓</span>{" "}
