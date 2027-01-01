@@ -29,13 +29,6 @@ HONORS_INDEPENDENCE = (
 )
 PAGE2_HONORS_FOOTNOTE = f"{HONORS_TAGLINE} {HONORS_INDEPENDENCE}"
 
-LOGO_DEADLINE_OLD = "Monday, December 28, 2026"
-LOGO_DEADLINE_NEW = "Sunday, January 3, 2027"
-LOGO_DEADLINE_OLD_SPLIT_1 = "Monday, December 28, "
-LOGO_DEADLINE_NEW_SPLIT_1 = "Sunday, January 3, "
-LOGO_DEADLINE_OLD_SPLIT_2 = "2026 so we can include "
-LOGO_DEADLINE_NEW_SPLIT_2 = "2027 so we can include "
-
 FONTS_DIR = Path(__file__).resolve().parent / "fonts"
 FONT_URLS = {
     "Lato-Regular": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Regular.ttf",
