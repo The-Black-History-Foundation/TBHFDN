@@ -1,7 +1,7 @@
 "use client";
 
 import SectionHeading from "@/components/common/SectionHeading";
-import { GATHERING_EVENT } from "@/lib/the-gathering";
+import { GATHERING_EVENT, GATHERING_WIKI_URL } from "@/lib/the-gathering";
 
 const GatheringAbout = () => {
   return (
@@ -11,13 +11,22 @@ const GatheringAbout = () => {
           <SectionHeading
             centered
             subtitle="About the event"
-            title="Celebrate history makers and innovators"
-            description="The Gathering is a fundraiser for The Black History Foundation, bringing our community together during CES week in Las Vegas to honor Black history makers and innovators across generations."
+            title="Black tech, AI, business—and Black history"
+            description={`${GATHERING_EVENT.name}: ${GATHERING_EVENT.subtitle} is TBHF's inaugural fundraiser, bringing founders, technologists, and community leaders together during CES week.`}
           />
           <p className="font-helvetica text-[var(--text-secondary)] text-lg leading-relaxed text-center">
-            Join us for an evening in the {GATHERING_EVENT.venue} as we recognize those who
-            have shaped Black history, those driving innovation today, and the next
-            generation carrying the work forward.
+            Join us at {GATHERING_EVENT.venueName} in the Las Vegas Arts District
+            for networking, the public launch of the{" "}
+            <a
+              href={GATHERING_WIKI_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--primary)] font-semibold underline underline-offset-2"
+            >
+              Black History Wiki
+            </a>
+            , and an evening that recognizes those who preserve, illuminate, and
+            make Black history.
           </p>
         </div>
       </div>

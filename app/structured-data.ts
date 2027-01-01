@@ -70,14 +70,14 @@ export function generateNonprofitSchema() {
 }
 
 const gatheringPageDescription =
-  'The Gathering on Wednesday, January 6, 2027 in the Las Vegas Arts District during CES week—a fundraiser for The Black History Foundation honoring Black history makers and innovators.';
+  'The Gathering: Black Tech, AI & Business Mixer on Wednesday, January 6, 2027, 8:00–10:00 PM PT at Foreign Exchange in the Las Vegas Arts District during CES week—TBHF’s inaugural fundraiser with the Black History Wiki launch and inaugural honors.';
 
 export function generateGatheringEventSchema() {
   const siteUrl = getSiteUrl();
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
-    name: GATHERING_EVENT.name,
+    name: `${GATHERING_EVENT.name}: ${GATHERING_EVENT.subtitle}`,
     description: gatheringPageDescription,
     startDate: GATHERING_EVENT_START_ISO,
     endDate: GATHERING_EVENT_END_ISO,
@@ -85,11 +85,13 @@ export function generateGatheringEventSchema() {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
       '@type': 'Place',
-      name: GATHERING_EVENT.venue,
+      name: GATHERING_EVENT.venueName,
       address: {
         '@type': 'PostalAddress',
-        addressLocality: GATHERING_EVENT.city,
+        streetAddress: GATHERING_EVENT.venueAddressLine1,
+        addressLocality: 'Las Vegas',
         addressRegion: 'NV',
+        postalCode: '89101',
         addressCountry: 'US',
       },
     },

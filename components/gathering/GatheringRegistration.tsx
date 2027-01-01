@@ -2,7 +2,6 @@ import Button from "@/components/common/Button";
 import {
   GATHERING_CES_PASS_REQUEST_URL,
   GATHERING_EVENT,
-  GATHERING_LOCATION_DISCLOSURE,
   GATHERING_REGISTRATION_URL,
   GATHERING_WAITLIST_CTA_LABEL,
 } from "@/lib/the-gathering";
@@ -30,12 +29,10 @@ const GatheringRegistration = () => {
             {GATHERING_EVENT.capacity} guests.
           </p>
           <p className="font-helvetica text-[var(--text-secondary)] text-lg mb-2">
-            The Gathering on January 6 is a separate, free CES-week networking
-            mixer in the {GATHERING_EVENT.venue}, {GATHERING_EVENT.city}. Join
-            the waitlist on Luma if spots open up.
-          </p>
-          <p className="font-helvetica text-[var(--text-secondary)] text-base mb-8">
-            {GATHERING_LOCATION_DISCLOSURE}
+            The Gathering on January 6 is a free CES-week networking mixer at{" "}
+            {GATHERING_EVENT.venueName} ({GATHERING_EVENT.venueAddressLine1},{" "}
+            {GATHERING_EVENT.city}). RSVP on Luma; if the event is full, you will
+            join the waitlist automatically.
           </p>
           {registrationUrl ? (
             <Button href={registrationUrl} variant="primary" size="lg" external>

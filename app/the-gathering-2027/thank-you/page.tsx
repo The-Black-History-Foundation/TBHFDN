@@ -88,7 +88,8 @@ export default function GatheringThankYouPage() {
               <span className="font-bold text-[var(--accent-black)]">
                 Venue:{" "}
               </span>
-              {GATHERING_EVENT.venue}, {GATHERING_EVENT.city}
+              {GATHERING_EVENT.venueName}, {GATHERING_EVENT.venueAddressLine1},{" "}
+              {GATHERING_EVENT.city}
             </li>
           </ul>
 

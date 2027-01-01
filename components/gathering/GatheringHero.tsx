@@ -6,7 +6,6 @@ import Button from "@/components/common/Button";
 import {
   GATHERING_CES_PASS_REQUEST_URL,
   GATHERING_EVENT,
-  GATHERING_LOCATION_DISCLOSURE,
   GATHERING_REGISTRATION_URL,
   GATHERING_WAITLIST_CTA_LABEL,
 } from "@/lib/the-gathering";
@@ -53,11 +52,14 @@ const GatheringHero = () => {
                 Sold out
               </p>
             ) : null}
-            <h1 className="font-neue-kabel font-black text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">
+            <h1 className="font-neue-kabel font-black text-4xl md:text-5xl lg:text-6xl leading-tight mb-3">
               {GATHERING_EVENT.name}
             </h1>
+            <p className="font-neue-kabel font-bold text-xl md:text-2xl text-[var(--secondary)] mb-6">
+              {GATHERING_EVENT.subtitle}
+            </p>
             <p className="font-helvetica text-lg md:text-xl text-gray-200 mb-6">
-              A fundraiser for The Black History Foundation
+              TBHF&apos;s inaugural fundraiser during CES week
             </p>
             <ul className="font-helvetica text-base md:text-lg text-gray-100 space-y-2 mb-10">
               <li>
@@ -70,9 +72,9 @@ const GatheringHero = () => {
               </li>
               <li>
                 <span className="text-[var(--secondary)] font-bold">Location: </span>
-                {GATHERING_EVENT.venue}, {GATHERING_EVENT.city}
+                {GATHERING_EVENT.venueName}, {GATHERING_EVENT.city}
                 <span className="block mt-1 text-sm text-gray-300 font-normal">
-                  {GATHERING_LOCATION_DISCLOSURE}
+                  {GATHERING_EVENT.venueAddressLine1}
                 </span>
               </li>
               <li>
@@ -94,7 +96,7 @@ const GatheringHero = () => {
                 {GATHERING_WAITLIST_CTA_LABEL}
               </Button>
               <Button
-                href="#sponsorship"
+                href="/the-gathering-2027/sponsorship"
                 variant="outline"
                 size="lg"
                 className="border-white text-white hover:bg-white/10"
@@ -125,7 +127,7 @@ const GatheringHero = () => {
             <div className="overflow-hidden rounded-xl border border-white/20 shadow-lg shadow-black/25 bg-black/20">
               <Image
                 src={VENUE_IMAGE_SRC}
-                alt="Las Vegas lounge interior"
+                alt="Foreign Exchange lounge interior in the Las Vegas Arts District"
                 width={VENUE_IMAGE_WIDTH}
                 height={VENUE_IMAGE_HEIGHT}
                 priority
@@ -134,7 +136,7 @@ const GatheringHero = () => {
               />
             </div>
             <figcaption className="mt-3 font-helvetica text-sm text-gray-300 text-center lg:text-right">
-              {GATHERING_EVENT.venue}
+              {GATHERING_EVENT.venueName}
             </figcaption>
           </motion.figure>
         </div>
