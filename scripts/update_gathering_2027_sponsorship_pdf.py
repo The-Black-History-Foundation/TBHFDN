@@ -230,27 +230,6 @@ def update_logo_deadline_page4(page: pymupdf.Page, fonts: FontCache) -> None:
     )
 
 
-def update_logo_deadline_page6(page: pymupdf.Page, fonts: FontCache) -> None:
-    replace_substring(
-        page,
-        fonts,
-        LOGO_DEADLINE_OLD_SPLIT_1,
-        LOGO_DEADLINE_NEW_SPLIT_1,
-        needle="Lato-Regular",
-        fontsize=10.0,
-        color=COLOR_BODY,
-    )
-    replace_substring(
-        page,
-        fonts,
-        LOGO_DEADLINE_OLD_SPLIT_2,
-        LOGO_DEADLINE_NEW_SPLIT_2,
-        needle="Lato-Regular",
-        fontsize=10.0,
-        color=COLOR_BODY,
-    )
-
-
 def main() -> None:
     doc = pymupdf.open(SOURCE)
     fonts = FontCache(doc)
