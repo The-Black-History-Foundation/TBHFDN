@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from urllib.request import urlretrieve
 
 import pymupdf
 
@@ -30,132 +31,378 @@ PAGE2_HONORS_FOOTNOTE = f"{HONORS_TAGLINE} {HONORS_INDEPENDENCE}"
 
 LOGO_DEADLINE_OLD = "Monday, December 28, 2026"
 LOGO_DEADLINE_NEW = "Sunday, January 3, 2027"
+LOGO_DEADLINE_OLD_SPLIT_1 = "Monday, December 28, "
+LOGO_DEADLINE_NEW_SPLIT_1 = "Sunday, January 3, "
+LOGO_DEADLINE_OLD_SPLIT_2 = "2026 so we can include "
+LOGO_DEADLINE_NEW_SPLIT_2 = "2027 so we can include "
+
+FONTS_DIR = Path(__file__).resolve().parent / "fonts"
+FONT_URLS = {
+    "Lato-Regular": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Regular.ttf",
+    "Lato-Bold": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Bold.ttf",
+    "Lato-Italic": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Italic.ttf",
+}
+
+# Colors from source PDF spans (sRGB integers).
+COLOR_BODY = 0x1F2A33
+COLOR_MUTED = 0x5B6670
+COLOR_COVER_MUTED = 0xAAB7C4
+COLOR_COVER_ACCENT = 0x152A3D
+COLOR_STEP = 0x1F2A33
 
 
-def redact_and_write(
-    page: pymupdf.Page,
-    rect: pymupdf.Rect,
-    text: str,
-    *,
-    fontsize: float,
-    fontname: str = "helv",
-    color: tuple[float, float, float] = (0, 0, 0),
-) -> None:
+def srgb_to_rgb(color: int) -> tuple[float, float, float]:
+    return (
+        ((color >> 16) & 255) / 255,
+        ((color >> 8) & 255) / 255,
+        (color & 255) / 255,
+    )
+
+
+class FontCache:
+    ALIASES = {
+        "Lato-Regular": "TBHF_LatoRegular",
+        "Lato-Bold": "TBHF_LatoBold",
+        "Lato-Italic": "TBHF_LatoItalic",
+    }
+
+    def __init__(self, doc: pymupdf.Document) -> None:
+        self.doc = doc
+        self._buffers: dict[str, bytes] = {}
+        self._font_objs: dict[str, pymupdf.Font] = {}
+        self._on_page: set[tuple[int, str]] = set()
+
+    def _buffer(self, needle: str) -> bytes:
+        if needle not in self._buffers:
+            path = FONTS_DIR / f"{needle}.ttf"
+            if not path.is_file():
+                FONTS_DIR.mkdir(parents=True, exist_ok=True)
+                urlretrieve(FONT_URLS[needle], path)
+            self._buffers[needle] = path.read_bytes()
+        return self._buffers[needle]
+
+    def font_obj(self, needle: str) -> pymupdf.Font:
+        if needle not in self._font_objs:
+            self._font_objs[needle] = pymupdf.Font(fontbuffer=self._buffer(needle))
+        return self._font_objs[needle]
+
+    def fontname(self, page: pymupdf.Page, needle: str) -> str:
+        alias = self.ALIASES[needle]
+        key = (page.number, needle)
+        if key not in self._on_page:
+            page.insert_font(fontname=alias, fontbuffer=self._buffer(needle))
+            self._on_page.add(key)
+        return alias
+
+    def write_box(
+        self,
+        page: pymupdf.Page,
+        rect: pymupdf.Rect,
+        text: str,
+        *,
+        needle: str,
+        fontsize: float,
+        color: int,
+    ) -> None:
+        """Fill a region using wrapped lines (avoids insert_textbox font issues)."""
+        alias = self.fontname(page, needle)
+        rgb = srgb_to_rgb(color)
+        max_width = rect.width
+        words = text.replace("\n", " \n ").split()
+        lines: list[str] = []
+        current: list[str] = []
+        for word in words:
+            if word == "\n":
+                if current:
+                    lines.append(" ".join(current))
+                    current = []
+                continue
+            trial = " ".join([*current, word]) if current else word
+            if self.font_obj(needle).text_length(trial, fontsize=fontsize) <= max_width:
+                current.append(word)
+            else:
+                if current:
+                    lines.append(" ".join(current))
+                current = [word]
+        if current:
+            lines.append(" ".join(current))
+
+        line_height = fontsize * 1.22
+        y = rect.y0 + fontsize
+        for line in lines:
+            if y > rect.y1:
+                break
+            page.insert_text(
+                (rect.x0, y),
+                line,
+                fontname=alias,
+                fontsize=fontsize,
+                color=rgb,
+            )
+            y += line_height
+
+    def write_at(
+        self,
+        page: pymupdf.Page,
+        rect: pymupdf.Rect,
+        text: str,
+        *,
+        needle: str,
+        fontsize: float,
+        color: int,
+    ) -> None:
+        baseline = rect.y1 - (fontsize * 0.28)
+        page.insert_text(
+            (rect.x0, baseline),
+            text,
+            fontname=self.fontname(page, needle),
+            fontsize=fontsize,
+            color=srgb_to_rgb(color),
+        )
+
+
+def redact_rect(page: pymupdf.Page, rect: pymupdf.Rect) -> None:
     page.add_redact_annot(rect, fill=False)
     page.apply_redactions()
-    page.insert_textbox(rect, text, fontname=fontname, fontsize=fontsize, color=color)
 
 
-def replace_exact(
+def redact_search(page: pymupdf.Page, text: str) -> list[pymupdf.Rect]:
+    rects = page.search_for(text)
+    for rect in rects:
+        page.add_redact_annot(rect, fill=False)
+    if rects:
+        page.apply_redactions()
+    return rects
+
+
+def replace_substring(
     page: pymupdf.Page,
+    fonts: FontCache,
     old: str,
     new: str,
     *,
-    fontsize: float | None = None,
-    color: tuple[float, float, float] = (0, 0, 0),
-    pad_right: float = 12,
-    pad_bottom: float = 6,
+    needle: str,
+    fontsize: float,
+    color: int,
+    y_min: float | None = None,
+    y_max: float | None = None,
 ) -> int:
-    count = 0
-    for rect in page.search_for(old):
-        fs = fontsize if fontsize is not None else max(7.5, rect.height * 0.72)
-        box = pymupdf.Rect(rect.x0 - 1, rect.y0 - 1, rect.x1 + pad_right, rect.y1 + pad_bottom)
-        redact_and_write(page, box, new, fontsize=fs, color=color)
-        count += 1
-    return count
+    rects = page.search_for(old)
+    if y_min is not None or y_max is not None:
+        rects = [
+            rect
+            for rect in rects
+            if (y_min is None or rect.y0 >= y_min) and (y_max is None or rect.y1 <= y_max)
+        ]
+    for rect in rects:
+        page.add_redact_annot(rect, fill=False)
+    if rects:
+        page.apply_redactions()
+    for rect in rects:
+        fonts.write_at(page, rect, new, needle=needle, fontsize=fontsize, color=color)
+    return len(rects)
 
 
-def replace_logo_deadline(doc: pymupdf.Document) -> None:
-    for page in doc:
-        replace_exact(
-            page,
-            LOGO_DEADLINE_OLD,
-            LOGO_DEADLINE_NEW,
-            fontsize=8.5,
-            pad_right=40,
-        )
+def replace_region(
+    page: pymupdf.Page,
+    fonts: FontCache,
+    rect: pymupdf.Rect,
+    text: str,
+    *,
+    needle: str,
+    fontsize: float,
+    color: int,
+) -> None:
+    redact_rect(page, rect)
+    fonts.write_box(page, rect, text, needle=needle, fontsize=fontsize, color=color)
+
+
+def update_logo_deadline_page4(page: pymupdf.Page, fonts: FontCache) -> None:
+    replace_region(
+        page,
+        fonts,
+        pymupdf.Rect(57.37, 619, 546, 646),
+        "Logo and name recognition depends on receiving artwork by Sunday, January 3, 2027. "
+        "Final deliverables are agreed in writing before payment.",
+        needle="Lato-Regular",
+        fontsize=10.0,
+        color=COLOR_MUTED,
+    )
+
+
+def update_logo_deadline_page6(page: pymupdf.Page, fonts: FontCache) -> None:
+    replace_substring(
+        page,
+        fonts,
+        LOGO_DEADLINE_OLD_SPLIT_1,
+        LOGO_DEADLINE_NEW_SPLIT_1,
+        needle="Lato-Regular",
+        fontsize=10.0,
+        color=COLOR_BODY,
+    )
+    replace_substring(
+        page,
+        fonts,
+        LOGO_DEADLINE_OLD_SPLIT_2,
+        LOGO_DEADLINE_NEW_SPLIT_2,
+        needle="Lato-Regular",
+        fontsize=10.0,
+        color=COLOR_BODY,
+    )
 
 
 def main() -> None:
     doc = pymupdf.open(SOURCE)
-    white = (1, 1, 1)
-    gray = (0.55, 0.55, 0.55)
+    fonts = FontCache(doc)
 
+    # --- Page 1 (cover) ---
     p0 = doc[0]
-    replace_exact(p0, "Prepared December 2026", "Prepared January 2026", color=gray, pad_right=40)
-    replace_exact(p0, "8:00 PM PT", "8:00-10:00 PM PT", color=white, pad_right=80)
-    redact_and_write(
+    replace_substring(
         p0,
-        pymupdf.Rect(407.4, 538, 562, 590),
-        f"Free RSVP on Luma (waitlist):\n{LUMA_SHORT}\nSponsor: michael@tbhfdn.org\n{BOOKING}",
-        fontsize=8.5,
-        color=white,
+        fonts,
+        "Prepared December 2026",
+        "Prepared January 2026",
+        needle="Lato-Regular",
+        fontsize=9.0,
+        color=COLOR_COVER_MUTED,
+    )
+    replace_substring(
+        p0,
+        fonts,
+        "8:00 PM PT",
+        "8:00-10:00 PM PT",
+        needle="Lato-Regular",
+        fontsize=10.0,
+        color=COLOR_BODY,
+    )
+    replace_substring(
+        p0,
+        fonts,
+        "Registration opening soon",
+        "Free RSVP on Luma (waitlist):",
+        needle="Lato-Bold",
+        fontsize=10.5,
+        color=COLOR_COVER_ACCENT,
+    )
+    replace_substring(
+        p0,
+        fonts,
+        "michael@tbhfdn.org",
+        LUMA_SHORT,
+        needle="Lato-Regular",
+        fontsize=10.0,
+        color=COLOR_BODY,
+    )
+    replace_substring(
+        p0,
+        fonts,
+        "609.335.8594",
+        "Sponsor: michael@tbhfdn.org",
+        needle="Lato-Regular",
+        fontsize=10.0,
+        color=COLOR_BODY,
+        y_min=560,
+        y_max=590,
     )
 
+    # --- Page 2 ---
     p1 = doc[1]
-    redact_and_write(
+    replace_substring(
         p1,
-        pymupdf.Rect(168.9, 168, 420, 186),
-        "Wednesday, January 6, 2027  ·  8:00-10:00 PM PT",
-        fontsize=9,
+        fonts,
+        "8:00 PM PT",
+        "8:00-10:00 PM PT",
+        needle="Lato-Regular",
+        fontsize=11.0,
+        color=COLOR_BODY,
     )
-    redact_and_write(
+    replace_substring(
         p1,
-        pymupdf.Rect(168.9, 221, 558, 244),
+        fonts,
+        "An independent evening event during CES week, centered on an honors program",
         "Black Tech, AI & Business Mixer: wiki launch, inaugural honors, networking",
-        fontsize=8.5,
+        needle="Lato-Regular",
+        fontsize=11.0,
+        color=COLOR_BODY,
     )
-    redact_and_write(
+    replace_substring(
         p1,
-        pymupdf.Rect(168.9, 248, 558, 272),
-        HONORS_TAGLINE,
-        fontsize=8.2,
+        fonts,
+        "Three to five general honors presented at the event in this inaugural year",
+        "Inaugural honors honoring those who preserve, illuminate, and make Black history.",
+        needle="Lato-Regular",
+        fontsize=11.0,
+        color=COLOR_BODY,
     )
-    redact_and_write(
+    replace_region(
         p1,
-        pymupdf.Rect(168.9, 300, 558, 332),
+        fonts,
+        pymupdf.Rect(168.9, 303, 558, 338),
         f"Free RSVP on Luma ({LUMA_SHORT}); at capacity - waitlist. Sponsor: michael@tbhfdn.org, {BOOKING}, or {DONATE} (note tier).",
-        fontsize=8.5,
+        needle="Lato-Regular",
+        fontsize=11.0,
+        color=COLOR_BODY,
     )
-    redact_and_write(
+    replace_region(
         p1,
-        pymupdf.Rect(50.4, 614, 558, 648),
+        fonts,
+        pymupdf.Rect(50.4, 617.5, 558, 648),
         PAGE2_HONORS_FOOTNOTE,
-        fontsize=8,
-        color=(0.25, 0.25, 0.25),
+        needle="Lato-Regular",
+        fontsize=9.0,
+        color=COLOR_MUTED,
     )
 
+    # --- Page 4 (logo deadline bullet — date substring only) ---
+    update_logo_deadline_page4(doc[3], fonts)
+
+    # --- Page 6 (one redaction per block — overlapping edits corrupt the content stream) ---
     p5 = doc[5]
-    redact_and_write(
+    replace_region(
         p5,
-        pymupdf.Rect(50.4, 88, 545, 128),
+        fonts,
+        pymupdf.Rect(50.4, 95, 562, 125),
         f"RSVP free on Luma ({LUMA_FULL}); new registrants join the waitlist. Sponsors may pay at {DONATE} (note tier) or email Michael C. Evans.",
-        fontsize=9,
-        color=(0.2, 0.2, 0.2),
+        needle="Lato-Regular",
+        fontsize=11.5,
+        color=COLOR_BODY,
     )
-    redact_and_write(
+    replace_region(
         p5,
-        pymupdf.Rect(184.65, 196, 308, 258),
-        f"Sponsor via michael@tbhfdn.org, {DONATE} (note your tier), or {BOOKING}.",
-        fontsize=8,
-        color=(0.15, 0.15, 0.15),
+        fonts,
+        pymupdf.Rect(184.65, 182, 312, 248),
+        f"Sponsor or RSVP:\nmichael@tbhfdn.org\nPay at {DONATE}\n(note your tier).",
+        needle="Lato-Regular",
+        fontsize=10.0,
+        color=COLOR_BODY,
     )
-    redact_and_write(
+    replace_region(
         p5,
-        pymupdf.Rect(58.65, 373.73, 250, 386.33),
+        fonts,
+        pymupdf.Rect(439.65, 182, 562, 255),
+        "Send your logo and recognition preferences by Sunday, January 3, 2027 so we can include them in event materials.",
+        needle="Lato-Regular",
+        fontsize=10.0,
+        color=COLOR_BODY,
+    )
+    replace_substring(
+        p5,
+        fonts,
+        "DIRECTOR AND SECRETARY",
         "MEMBER OF THE BOARD OF DIRECTORS AND SECRETARY",
-        fontsize=6.3,
+        needle="Lato-Bold",
+        fontsize=8.5,
+        color=COLOR_COVER_ACCENT,
     )
-    redact_and_write(
+    replace_region(
         p5,
-        pymupdf.Rect(50.4, 546, 560, 570),
-        "The Gathering is an independent event held during CES week. "
-        "Attendance, media coverage and outcomes are not guaranteed.",
-        fontsize=7,
-        color=(0.25, 0.25, 0.25),
+        fonts,
+        pymupdf.Rect(50.4, 549, 562, 573),
+        "The Gathering is an independent event held during CES week. Attendance, media coverage and outcomes are not guaranteed.",
+        needle="Lato-Regular",
+        fontsize=9.0,
+        color=COLOR_MUTED,
     )
-
-    replace_logo_deadline(doc)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(OUTPUT, garbage=4, deflate=True)
