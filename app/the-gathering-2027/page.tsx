@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import { generateGatheringEventSchema } from "@/app/structured-data";
 
 const pageDescription =
-  "The Gathering: Black Tech, AI & Business Mixer on Wednesday, January 6, 2027, 8:00–10:00 PM PT at Foreign Exchange in the Las Vegas Arts District during CES week—TBHF's inaugural fundraiser with the Black History Wiki launch and inaugural honors.";
+  "The Gathering: Black Tech, AI & Business Mixer on Wednesday, January 6, 2027, 8:00–10:00 PM PT at Foreign Exchange in the Las Vegas Arts District during CES week—TBHF's inaugural fundraiser with the Black History Wiki launch and The Gathering Inaugural Honors 2027.";
 
 export const metadata: Metadata = {
   title: "The Gathering 2027 | The Black History Foundation",

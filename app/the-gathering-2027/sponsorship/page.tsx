@@ -7,6 +7,7 @@ import {
   GATHERING_EVENT,
   GATHERING_REGISTRATION_URL,
   GATHERING_SPONSOR_CONTACT,
+  GATHERING_SPONSOR_LOGO_DEADLINE_LABEL,
 } from "@/lib/the-gathering";
 import type { Metadata } from "next";
 
@@ -98,6 +99,10 @@ export default function Gathering2027SponsorshipPage() {
               tbhfdn.org/donate
             </a>{" "}
             with a note naming your sponsorship.
+          </p>
+          <p>
+            Sponsor logos and artwork for event materials are due by{" "}
+            {GATHERING_SPONSOR_LOGO_DEADLINE_LABEL}.
           </p>
         </div>
       </section>

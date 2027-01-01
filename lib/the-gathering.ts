@@ -19,6 +19,9 @@ export const GATHERING_DONATE_URL = "https://www.tbhfdn.org/donate";
 
 export const GATHERING_WIKI_URL = "https://wiki.tbhfdn.org";
 
+/** Sponsor logo artwork due date for event materials (also stated in the sponsorship package). */
+export const GATHERING_SPONSOR_LOGO_DEADLINE_LABEL = "Sunday, January 3, 2027";
+
 export const GATHERING_SPONSOR_CONTACT = {
   name: "Michael C. Evans",
   title: "Member of the Board of Directors and Secretary",
@@ -29,13 +32,9 @@ export const GATHERING_SPONSOR_CONTACT = {
 export const GATHERING_HONORS = {
   ceremonyName: "The Gathering Inaugural Honors 2027",
   tagline: "Honoring those who preserve, illuminate, and make Black history.",
+  independenceNote:
+    "Honorees are selected by TBHF on merit and mission, independent of sponsorship.",
 } as const;
-
-export const GATHERING_HONOREES = [
-  "Claytee D. White, PhD",
-  "Simone Ashley Tyler",
-  "Aquarius Maximus",
-] as const;
 
 export const GATHERING_EVENT = {
   name: "The Gathering",

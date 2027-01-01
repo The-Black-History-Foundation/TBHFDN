@@ -70,7 +70,7 @@ export function generateNonprofitSchema() {
 }
 
 const gatheringPageDescription =
-  'The Gathering: Black Tech, AI & Business Mixer on Wednesday, January 6, 2027, 8:00–10:00 PM PT at Foreign Exchange in the Las Vegas Arts District during CES week—TBHF’s inaugural fundraiser with the Black History Wiki launch and inaugural honors.';
+  'The Gathering: Black Tech, AI & Business Mixer on Wednesday, January 6, 2027, 8:00–10:00 PM PT at Foreign Exchange in the Las Vegas Arts District during CES week—TBHF’s inaugural fundraiser with the Black History Wiki launch and The Gathering Inaugural Honors 2027, honoring those who preserve, illuminate, and make Black history.';
 
 export function generateGatheringEventSchema() {
   const siteUrl = getSiteUrl();

@@ -2,11 +2,7 @@
 
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/common/SectionHeading";
-import {
-  GATHERING_HONOREES,
-  GATHERING_HONORS,
-  GATHERING_WIKI_URL,
-} from "@/lib/the-gathering";
+import { GATHERING_HONORS, GATHERING_WIKI_URL } from "@/lib/the-gathering";
 
 const CATEGORIES = [
   {
@@ -32,20 +28,18 @@ const GatheringHonorees = () => {
       <div className="container mx-auto px-4 sm:px-6">
         <SectionHeading
           centered
-          subtitle="Honors & honorees"
+          subtitle="Inaugural honors"
           title={GATHERING_HONORS.ceremonyName}
           description={`${GATHERING_HONORS.tagline} The evening includes the launch of the Black History Wiki and this inaugural honors ceremony.`}
         />
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <p className="font-helvetica text-[var(--text-secondary)] text-lg mb-4">
-            Confirmed honorees (award titles to be announced):
-          </p>
-          <ul className="font-neue-kabel font-bold text-xl text-[var(--primary)] space-y-2">
-            {GATHERING_HONOREES.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-          <p className="mt-6 font-helvetica text-[var(--text-secondary)]">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto text-center mb-12"
+        >
+          <p className="font-helvetica text-[var(--text-secondary)] text-lg">
             Explore the{" "}
             <a
               href={GATHERING_WIKI_URL}
@@ -57,7 +51,10 @@ const GatheringHonorees = () => {
             </a>{" "}
             launching at the event.
           </p>
-        </div>
+          <p className="mt-6 font-helvetica text-[var(--text-secondary)] text-sm md:text-base italic">
+            {GATHERING_HONORS.independenceNote}
+          </p>
+        </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {CATEGORIES.map((category, index) => (
             <motion.div
