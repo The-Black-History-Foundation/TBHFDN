@@ -149,8 +149,9 @@ const Footer = () => {
 
         <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="font-helvetica text-sm text-gray-400 mb-4 md:mb-0">
-            &copy; {currentYear} The Black History Foundation. All rights
-            reserved.
+            &copy;{" "}
+            <span suppressHydrationWarning>{currentYear}</span> The Black
+            History Foundation. All rights reserved.
           </p>
           <div className="flex flex-wrap gap-6 justify-center">
             <Link
