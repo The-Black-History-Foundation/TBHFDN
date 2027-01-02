@@ -3,6 +3,11 @@ import PDFViewer from "@/components/PDFViewer";
 import {
   GATHERING_2027_SPONSORSHIP_PDF_FILENAME,
   GATHERING_2027_SPONSORSHIP_PDF_PATH,
+  GATHERING_DONATE_URL,
+  GATHERING_EVENT,
+  GATHERING_REGISTRATION_URL,
+  GATHERING_SPONSOR_CONTACT,
+  GATHERING_SPONSOR_LOGO_DEADLINE_LABEL,
 } from "@/lib/the-gathering";
 import type { Metadata } from "next";
 
@@ -44,13 +49,61 @@ export const metadata: Metadata = {
 };
 
 export default function Gathering2027SponsorshipPage() {
+  const { name, title, email, bookingUrl } = GATHERING_SPONSOR_CONTACT;
+
   return (
     <Layout>
       <section className="pt-28 pb-12 md:pt-32 md:pb-16 bg-[var(--primary)] text-white">
-        <div className="container mx-auto px-4 sm:px-6">
-          <h1 className="font-neue-kabel font-black text-3xl md:text-4xl lg:text-5xl text-center max-w-4xl mx-auto">
+        <div className="container mx-auto px-4 sm:px-6 max-w-3xl text-center">
+          <h1 className="font-neue-kabel font-black text-3xl md:text-4xl lg:text-5xl mb-4">
             {pageTitle}
           </h1>
+          <p className="font-helvetica text-gray-200 text-lg">
+            {GATHERING_EVENT.dateLabel} · {GATHERING_EVENT.timeLabel} ·{" "}
+            {GATHERING_EVENT.venueName}, {GATHERING_EVENT.city}
+          </p>
+        </div>
+      </section>
+
+      <section className="py-10 bg-white border-b border-gray-100">
+        <div className="container mx-auto px-4 sm:px-6 max-w-3xl font-helvetica text-[var(--text-secondary)] text-base md:text-lg space-y-4">
+          <p>
+            Sponsorship tiers, benefits, and add-ons are unchanged from this package.
+            Guest RSVP is free on{" "}
+            <a
+              href={GATHERING_REGISTRATION_URL}
+              className="text-[var(--primary)] font-semibold underline underline-offset-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Luma
+            </a>
+            ; the event is at capacity, so new registrants join the waitlist.
+          </p>
+          <p>
+            Contact {name}, {title}, at{" "}
+            <a href={`mailto:${email}`} className="text-[var(--primary)] font-semibold underline">
+              {email}
+            </a>{" "}
+            or{" "}
+            <a
+              href={bookingUrl}
+              className="text-[var(--primary)] font-semibold underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              schedule a conversation
+            </a>
+            . You may also pay at{" "}
+            <a href={GATHERING_DONATE_URL} className="text-[var(--primary)] font-semibold underline">
+              tbhfdn.org/donate
+            </a>{" "}
+            with a note naming your sponsorship.
+          </p>
+          <p>
+            Sponsor logos and artwork for event materials are due by{" "}
+            {GATHERING_SPONSOR_LOGO_DEADLINE_LABEL}.
+          </p>
         </div>
       </section>
 

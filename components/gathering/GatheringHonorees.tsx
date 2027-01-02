@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/common/SectionHeading";
+import { GATHERING_HONORS, GATHERING_WIKI_URL } from "@/lib/the-gathering";
 
 const CATEGORIES = [
   {
@@ -27,10 +28,33 @@ const GatheringHonorees = () => {
       <div className="container mx-auto px-4 sm:px-6">
         <SectionHeading
           centered
-          subtitle="Honorees"
-          title="Three generations of excellence"
-          description="Honoree announcements will be shared as the program is finalized. Categories include:"
+          subtitle="Inaugural honors"
+          title={GATHERING_HONORS.ceremonyName}
+          description={`${GATHERING_HONORS.tagline} The evening includes the launch of the Black History Wiki and this inaugural honors ceremony.`}
         />
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto text-center mb-12"
+        >
+          <p className="font-helvetica text-[var(--text-secondary)] text-lg">
+            Explore the{" "}
+            <a
+              href={GATHERING_WIKI_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--primary)] font-semibold underline underline-offset-2"
+            >
+              Black History Wiki
+            </a>{" "}
+            launching at the event.
+          </p>
+          <p className="mt-6 font-helvetica text-[var(--text-secondary)] text-sm md:text-base italic">
+            {GATHERING_HONORS.independenceNote}
+          </p>
+        </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {CATEGORIES.map((category, index) => (
             <motion.div
